@@ -24,14 +24,18 @@ Incluye, si puedes:
 
 | Versión | Correcciones de seguridad |
 |---|---|
-| La última beta publicada (hoy, 0.5.0-beta.1) | Sí, en la beta siguiente |
+| La última beta publicada (hoy, 0.5.0-beta.1.2) | Sí, en la beta siguiente |
 | Las anteriores, incluidas las series 0.3 y 0.4 | No: [pasa a esta](docs/notas/v0.5.md#pasa-tus-datos) |
 
 No hay versiones estables todavía, y las correcciones no se llevan a betas anteriores. Vaelik se llamaba OpenWard hasta la 0.4.0-beta.10: esta política cubre también esas versiones.
 
 ## Estado actual
 
-Vaelik está en **beta** (0.5.0-beta.1) y **no tiene auditoría externa**. La arquitectura prevé una del núcleo criptográfico antes de lanzar la sincronización, que aún no existe: ningún dato sale del equipo hacia un servidor de Vaelik. El [modelo de amenazas](docs/THREAT_MODEL.md) dice qué protege Vaelik, de quién y con qué condiciones.
+Vaelik está en **beta** (0.5.0-beta.1.2) y **no tiene auditoría externa**. El plan prevé auditar el núcleo criptográfico antes de lanzar la sincronización. El uso local sigue disponible sin cuenta y sin contacto con Supabase. El [modelo de amenazas](docs/THREAT_MODEL.md) dice qué protege Vaelik, de quién y con qué condiciones.
+
+**Cuenta opcional de escritorio.** Si eliges registrarte o iniciar sesión, el cliente envía los datos de autenticación por HTTPS al proyecto de Supabase Auth de Hesperia Labs. Los enlaces de verificación y recuperación se abren en el mismo equipo, con Vaelik abierto. Caducan en 15 minutos. No compartas esos enlaces. La cuenta no autoriza dispositivos, activa Sync ni recupera el vault.
+
+**Recordarme en este equipo** guarda solo el token de renovación en el almacén de credenciales del sistema. El archivo de ajustes contiene una referencia aleatoria. Sin esa opción la sesión vive en memoria. Cierra la sesión desde **Ajustes → Cuenta de Vaelik** antes de compartir el equipo o eliminar el perfil. Cerrar sesión sin conexión solo puede retirar la sesión local. El bloqueo del vault y la sesión de cuenta son independientes. Consulta los [límites de correo y del almacenamiento](supabase/README.md).
 
 **El cifrado lo eliges tú.** Al crear un perfil, o al abrir uno de la 0.3, hay tres opciones ([contrato](spec/vault-onboarding-v1.md)):
 

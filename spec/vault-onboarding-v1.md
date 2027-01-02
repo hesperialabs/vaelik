@@ -7,6 +7,15 @@ QR/PDF and setup controls are available. Cancelling setup stays on onboarding.
 The debug-only opt-out and alternate-home constructors exist for isolated
 legacy fixtures; release builds reject the opt-out.
 
+## Optional desktop welcome
+
+On a new desktop profile, a local-first welcome precedes protection. The
+optional [Vaelik account](../supabase/README.md) is independent of this gate.
+The settings marker `entry_chosen` permits resuming protection or returning
+to the welcome. It never permits reading vault data. The native onboarding
+decision remains authoritative. Once the guide finishes, `welcomed` replaces
+that marker. A returning profile keeps its existing protection decision.
+
 ## Continue without encryption
 
 An explicit choice records a one-byte opt-in in the plaintext database before
@@ -33,6 +42,12 @@ account policy, including any roaming; no hardware or non-exportability claim
 is made for this mode. Linux requires explicit session-protection acknowledgement.
 Unavailable, cancelled or missing OS storage fails before migration and leaves
 onboarding closed. Both creation and a read-back proof precede installation.
+
+The service is `com.hesperialabs.vaelik.device-only.v1` in the keychain and in the
+credential locker, with the identifier below as the account or user name. The locker
+holds the key as 64 lowercase hex digits. In Secret Service the attributes are
+`application`, with that same name, and `id`, with the identifier. iOS uses the same
+code as macOS, and Android [a file and a Keystore key](vault-session-v1.md#native-protection-off-by-default).
 
 The key wraps the normal VKVH1 hierarchy through Argon2id (64 MiB, one pass;
 this input has 256 bits of entropy). It never crosses FFI or persists in the

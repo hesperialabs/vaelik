@@ -1,7 +1,7 @@
 {
   "Linux": {
-    "why": "0.4.0-beta.8",
-    "package": 25599102,
+    "why": "0.5.0-beta.1.1, Linux runner package measured at 624f98b7 with the Vig\u00eda desktop UI and 885,152 bytes of artwork. Core stays at 0.4.0-beta.8.",
+    "package": 27208929,
     "core": 27995784
   },
   "macOS": {
@@ -10,8 +10,8 @@
     "core": 74763312
   },
   "Windows": {
-    "why": "0.4.0-beta.8",
-    "package": 26552493,
+    "why": "0.5.0-beta.1.1, package measured at ba35c09d with the desktop Vig\u00eda UI and 885,152 bytes of artwork. Core stays at 0.4.0-beta.8.",
+    "package": 28100117,
     "core": 27282944
   },
   "Android-arm64": {
@@ -20,13 +20,13 @@
     "core": 19512952
   },
   "container-Linux-x86_64": {
-    "why": "0.4.0-beta.8",
-    "package": 25352363,
+    "why": "0.5.0-beta.1.1, package measured at ba35c09d with the desktop Vig\u00eda UI and 885,152 bytes of artwork. Core stays at 0.4.0-beta.8.",
+    "package": 27015351,
     "core": 27664544
   },
   "container-Linux-aarch64": {
-    "why": "0.4.0-beta.8",
-    "package": 23958134,
+    "why": "0.5.0-beta.1.1, package measured at ba35c09d with the desktop Vig\u00eda UI and 885,152 bytes of artwork. Core stays at 0.4.0-beta.8.",
+    "package": 25474064,
     "core": 22830416
   }
 }

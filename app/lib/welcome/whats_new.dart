@@ -1,19 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../account/account_provider.dart' show accountsEnabled;
 import '../core/platform.dart';
 import '../core/settings.dart';
 import '../core/version.dart';
 import '../l10n/l10n.dart';
 import '../ui/tokens.dart';
+import '../ui/vigia.dart';
+import '../ui/vigia_controls.dart';
+import '../ui/vigia_dialog.dart';
 import '../ui/vaelik_mark.dart';
+import '../ui/vaelik_signature.dart';
 import '../ui/widgets.dart';
 import '../window/shortcut_table.dart';
 import '../window/shortcuts.dart' show keysFor;
 
 /// The edition of the news [showWhatsNew] tells, seen once per person. A new
 /// one goes last in [_editions] too, and its entries first in [newsItems].
-const newsVersion = '0.5.0-beta.1';
+const _desktopNews = '0.5.0-beta.1.2';
+String get newsVersion => Device.mobile
+    ? '0.5.0-beta.1'
+    : accountsEnabled
+    ? _desktopNews
+    : '0.5.0-beta.1.1';
 
 /// Every edition there has been, oldest first, as `seenNews` keeps it: who
 /// skipped some sees all that came after theirs. A release without news has
@@ -43,24 +53,32 @@ const _editions = [
   '0.4.0-beta.8',
   '0.4.0-beta.9',
   '0.4.0-beta.10',
-  newsVersion,
+  '0.5.0-beta.1',
+  '0.5.0-beta.1.1',
+  _desktopNews,
 ];
 
 @visibleForTesting
 List<String> get newsEditions => _editions;
 
 /// Who updated and has not seen this release's news yet.
-bool shouldShowNews(Settings s) => s.welcomed && s.seenNews != newsVersion;
+bool shouldShowNews(Settings s) =>
+    s.welcomed &&
+    _editions.indexOf(s.seenNews) < _editions.indexOf(newsVersion);
 
 /// What came since the news this person saw, in one dialog. Marks it seen.
-Future<void> showWhatsNew(BuildContext context, WidgetRef ref) async {
+Future<void> showWhatsNew(
+  BuildContext context,
+  WidgetRef ref, {
+  bool afterUpdate = false,
+}) async {
   final seen = ref.read(settingsProvider).seenNews;
   ref
       .read(settingsProvider.notifier)
       .update((s) => s.copyWith(seenNews: newsVersion));
   await showDialog<void>(
     context: context,
-    builder: (_) => _WhatsNew(seen: seen),
+    builder: (_) => _WhatsNew(seen: seen, afterUpdate: afterUpdate),
   );
 }
 
@@ -88,6 +106,20 @@ class NewsItem {
 /// Every entry, the newest first.
 @visibleForTesting
 List<NewsItem> newsItems(AppLocalizations l) => [
+  NewsItem(
+    '0.5.0-beta.1.2',
+    Icons.person_outline,
+    l.accountNewsTitle,
+    l.accountNewsBody,
+    here: accountsEnabled,
+  ),
+  NewsItem(
+    '0.5.0-beta.1.1',
+    Icons.space_dashboard_outlined,
+    l.vigiaNewsTitle,
+    l.vigiaNewsBody,
+    here: !Device.mobile,
+  ),
   NewsItem(
     '0.5.0-beta.1',
     Icons.badge_outlined,
@@ -440,7 +472,9 @@ List<NewsItem> newsItems(AppLocalizations l) => [
 ];
 
 class _WhatsNew extends StatefulWidget {
-  const _WhatsNew({required this.seen});
+  const _WhatsNew({required this.seen, required this.afterUpdate});
+
+  final bool afterUpdate;
 
   /// The edition this person had seen; empty for none.
   final String seen;
@@ -467,13 +501,15 @@ class _WhatsNewState extends State<_WhatsNew> {
   Widget build(BuildContext context) {
     final c = context.ow.colors;
     final l = context.l10n;
+    final desktop = Vigia.of(context);
     final items = [
       for (final item in newsItems(l))
         if (item.here) item,
     ];
     final fresh = items.where(_fresh).toList();
-    // Nothing new, as when opened again: what the last edition brought.
-    final first = fresh.isNotEmpty
+    // On desktop present this release and put previous
+    // editions behind an explicit history action, even after a long gap.
+    final first = !desktop && fresh.isNotEmpty
         ? fresh
         : [
             for (final item in items)
@@ -483,6 +519,83 @@ class _WhatsNewState extends State<_WhatsNew> {
       for (final item in items)
         if (!first.contains(item)) item,
     ];
+    final body = SingleChildScrollView(
+      padding: desktop
+          ? const EdgeInsets.symmetric(vertical: OwSpace.s10)
+          : EdgeInsets.zero,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (desktop) ...[
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: VaelikSignature(),
+            ),
+            const SizedBox(height: OwSpace.s5),
+            Text(
+              l.vigiaBuild(appVersion, packageBuild),
+              style: TextStyle(color: c.textMuted, fontSize: OwText.body),
+            ),
+            const SizedBox(height: OwSpace.s8),
+          ] else ...[
+            Text(l.whatsNewIntro, style: TextStyle(color: c.textMuted)),
+            const SizedBox(height: 8),
+          ],
+          for (final item in first)
+            _entry(context, item, fresh: fresh.isNotEmpty),
+          if (_all)
+            for (final item in earlier)
+              _entry(context, item, fresh: desktop && _fresh(item))
+          else if (earlier.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: OwSpace.s5),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  key: const ValueKey('news.all'),
+                  onPressed: () => setState(() => _all = true),
+                  child: Text(desktop ? l.vigiaNewsOlder : l.whatsNewAll),
+                ),
+              ),
+            ),
+          Container(
+            padding: const EdgeInsets.only(top: OwSpace.s5),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: c.border)),
+            ),
+            child: Text(
+              desktop ? l.vigiaNewsReport : l.whatsNewReport,
+              style: TextStyle(fontSize: OwText.small, color: c.textSubtle),
+            ),
+          ),
+        ],
+      ),
+    );
+    final actions = <Widget>[
+      FilledButton(
+        key: const ValueKey('news.start'),
+        autofocus: true,
+        style: desktop
+            ? FilledButton.styleFrom(
+                minimumSize: const Size(120, 40),
+                visualDensity: VisualDensity.standard,
+              )
+            : null,
+        onPressed: () => Navigator.pop(context),
+        child: Text(desktop && !widget.afterUpdate ? l.close : l.startAction),
+      ),
+    ];
+    if (desktop) {
+      return VigiaDialog(
+        icon: Glyph.sparkles,
+        title: l.whatsNew,
+        width: 624,
+        body: body,
+        actions: actions,
+        showClose: true,
+      );
+    }
     return AlertDialog(
       titlePadding: const EdgeInsets.fromLTRB(
         OwSpace.s12,
@@ -511,53 +624,8 @@ class _WhatsNewState extends State<_WhatsNew> {
           Semantics(header: true, child: Text(l.whatsNew)),
         ],
       ),
-      content: SizedBox(
-        width: 560,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(l.whatsNewIntro, style: TextStyle(color: c.textMuted)),
-              const SizedBox(height: 8),
-              for (final item in first)
-                _entry(context, item, fresh: fresh.isNotEmpty),
-              if (_all)
-                for (final item in earlier) _entry(context, item, fresh: false)
-              else if (earlier.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: OwSpace.s5),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TextButton(
-                      key: const ValueKey('news.all'),
-                      onPressed: () => setState(() => _all = true),
-                      child: Text(l.whatsNewAll),
-                    ),
-                  ),
-                ),
-              Container(
-                padding: const EdgeInsets.only(top: OwSpace.s5),
-                decoration: BoxDecoration(
-                  border: Border(top: BorderSide(color: c.border)),
-                ),
-                child: Text(
-                  l.whatsNewReport,
-                  style: TextStyle(fontSize: OwText.small, color: c.textSubtle),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-      actions: [
-        FilledButton(
-          key: const ValueKey('news.start'),
-          autofocus: true,
-          onPressed: () => Navigator.pop(context),
-          child: Text(l.startAction),
-        ),
-      ],
+      content: SizedBox(width: 560, child: body),
+      actions: actions,
     );
   }
 
@@ -565,7 +633,9 @@ class _WhatsNewState extends State<_WhatsNew> {
     final ow = context.ow;
     final c = ow.colors;
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: OwSpace.s5),
+      padding: EdgeInsets.symmetric(
+        vertical: Vigia.of(context) ? OwSpace.s8 : OwSpace.s5,
+      ),
       decoration: BoxDecoration(
         border: Border(top: BorderSide(color: c.border)),
       ),
@@ -603,7 +673,11 @@ class _WhatsNewState extends State<_WhatsNew> {
                 const SizedBox(height: 2),
                 Text(
                   item.body,
-                  style: TextStyle(fontSize: OwText.small, color: c.textMuted),
+                  style: TextStyle(
+                    fontSize: Vigia.of(context) ? OwText.body : OwText.small,
+                    color: c.textMuted,
+                    height: Vigia.of(context) ? 1.45 : null,
+                  ),
                 ),
               ],
             ),

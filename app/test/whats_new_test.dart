@@ -60,6 +60,22 @@ Set<String> _of(Set<String> editions) => {
 };
 
 void main() {
+  test('a desktop-only edition never covers a phone with old news', () {
+    Device.debugMobile = true;
+    addTearDown(() => Device.debugMobile = null);
+    expect(newsVersion, '0.5.0-beta.1');
+    for (final edition in newsEditions.skipWhile((e) => e != newsVersion)) {
+      expect(
+        shouldShowNews(Settings(welcomed: true, seenNews: edition)),
+        isFalse,
+      );
+    }
+    expect(
+      shouldShowNews(const Settings(welcomed: true, seenNews: '0.4.0-beta.10')),
+      isTrue,
+    );
+  });
+
   setUpAll(initPhone);
 
   testWidgets(
@@ -67,7 +83,10 @@ void main() {
     (tester) async {
       final container = await _open(tester, '0.4.0-beta.8');
       final (titles, marked) = _shown(tester);
-      expect(titles, _of({'0.4.0-beta.9', '0.4.0-beta.10', '0.5.0-beta.1'}));
+      expect(
+        titles,
+        _of(newsEditions.skip(newsEditions.indexOf('0.4.0-beta.9')).toSet()),
+      );
       expect(titles, contains(_l.newsNoWaitTitle));
       expect(titles, contains(_l.newsTunnelRoomTitle));
       expect(titles, contains(_l.newsNameTitle));
@@ -124,7 +143,8 @@ void main() {
   });
 
   test('every entry is of a known edition, the newest first', () {
-    expect(newsEditions.last, newsVersion);
+    expect(newsEditions, contains(newsVersion));
+    expect(newsItems(_l).firstWhere((item) => item.here).edition, newsVersion);
     expect(newsEditions.toSet(), hasLength(newsEditions.length));
     final order = [
       for (final item in newsItems(_l)) newsEditions.indexOf(item.edition),

@@ -59,6 +59,7 @@ jni = "=0.22.5"
 security-framework = { version = "=3.7.0", features = ["OSX_10_15", "sync-keychain"] }
 
 [target.'cfg(windows)'.dependencies]
+keyring = { version = "3", features = ["windows-native"] }
 windows = { version = "=0.62.2", features = ["Security_Credentials", "Security_Cryptography", "Storage_Streams", "Foundation"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]

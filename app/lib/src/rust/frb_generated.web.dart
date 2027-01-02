@@ -6,6 +6,7 @@
 // Static analysis wrongly picks the IO variant, thus ignore this
 // ignore_for_file: argument_type_not_assignable
 
+import 'api/account.dart';
 import 'api/address.dart';
 import 'api/app.dart';
 import 'api/backups.dart';
@@ -905,6 +906,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   FileError? dco_decode_opt_box_autoadd_file_error(dynamic raw);
 
   @protected
+  GroupSpec? dco_decode_opt_box_autoadd_group_spec(dynamic raw);
+
+  @protected
   HealthView? dco_decode_opt_box_autoadd_health_view(dynamic raw);
 
   @protected
@@ -918,6 +922,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   IdentityChoice? dco_decode_opt_box_autoadd_identity_choice(dynamic raw);
+
+  @protected
+  IdentitySpec? dco_decode_opt_box_autoadd_identity_spec(dynamic raw);
 
   @protected
   KeyPolicy? dco_decode_opt_box_autoadd_key_policy(dynamic raw);
@@ -992,6 +999,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   SerialLineSpec? dco_decode_opt_box_autoadd_serial_line_spec(dynamic raw);
 
   @protected
+  SnippetSpec? dco_decode_opt_box_autoadd_snippet_spec(dynamic raw);
+
+  @protected
   SshKey? dco_decode_opt_box_autoadd_ssh_key(dynamic raw);
 
   @protected
@@ -1021,6 +1031,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  TunnelSpec? dco_decode_opt_box_autoadd_tunnel_spec(dynamic raw);
+
+  @protected
   TypedLine? dco_decode_opt_box_autoadd_typed_line(dynamic raw);
 
   @protected
@@ -1034,6 +1047,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   UnreadKeyView? dco_decode_opt_box_autoadd_unread_key_view(dynamic raw);
+
+  @protected
+  WorkspaceSpec? dco_decode_opt_box_autoadd_workspace_spec(dynamic raw);
 
   @protected
   WorkspaceSplit? dco_decode_opt_box_autoadd_workspace_split(dynamic raw);
@@ -2336,6 +2352,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  GroupSpec? sse_decode_opt_box_autoadd_group_spec(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   HealthView? sse_decode_opt_box_autoadd_health_view(
     SseDeserializer deserializer,
   );
@@ -2353,6 +2374,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   IdentityChoice? sse_decode_opt_box_autoadd_identity_choice(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  IdentitySpec? sse_decode_opt_box_autoadd_identity_spec(
     SseDeserializer deserializer,
   );
 
@@ -2469,6 +2495,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  SnippetSpec? sse_decode_opt_box_autoadd_snippet_spec(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   SshKey? sse_decode_opt_box_autoadd_ssh_key(SseDeserializer deserializer);
 
   @protected
@@ -2512,6 +2543,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  TunnelSpec? sse_decode_opt_box_autoadd_tunnel_spec(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   TypedLine? sse_decode_opt_box_autoadd_typed_line(
     SseDeserializer deserializer,
   );
@@ -2527,6 +2563,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   UnreadKeyView? sse_decode_opt_box_autoadd_unread_key_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WorkspaceSpec? sse_decode_opt_box_autoadd_workspace_spec(
     SseDeserializer deserializer,
   );
 
@@ -4138,6 +4179,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_group_spec(
+    GroupSpec? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_health_view(
     HealthView? self,
     SseSerializer serializer,
@@ -4164,6 +4211,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_identity_choice(
     IdentityChoice? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_identity_spec(
+    IdentitySpec? self,
     SseSerializer serializer,
   );
 
@@ -4312,6 +4365,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_snippet_spec(
+    SnippetSpec? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_ssh_key(
     SshKey? self,
     SseSerializer serializer,
@@ -4366,6 +4425,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_tunnel_spec(
+    TunnelSpec? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_typed_line(
     TypedLine? self,
     SseSerializer serializer,
@@ -4383,6 +4448,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_unread_key_view(
     UnreadKeyView? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_workspace_spec(
+    WorkspaceSpec? self,
     SseSerializer serializer,
   );
 
