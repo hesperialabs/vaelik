@@ -1,0 +1,51 @@
+/* The biometric reader and the halo follow the phone through its close-up. */
+.biometric-field { color: #77ffeb; position: absolute; width: 265%; aspect-ratio: 1; left: 50%; top: 50%; translate: -50% -50%; pointer-events: none; }
+.biometric-field svg { position: absolute; width: 100%; height: 100%; filter: drop-shadow(0 0 .65cqw #49ffd289); }
+.biometric-field > i { position: absolute; inset: -6%; border-radius: 50%; background: radial-gradient(transparent 45%,#57ffe624 70%,transparent 71%);
+  border: 1px solid #acfff8; box-shadow: 0 0 3.4cqw #38f5dd9c,inset 0 0 1.2cqw #45ffe790; }
+.bio-screen { position: absolute; inset: calc(3.22 * var(--ph)) 0 0; font-size: calc(1.42 * var(--ph)); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1.25em; padding-bottom: 2em; background: radial-gradient(ellipse at 50% 48%,#0d3939,#0d1c27 46%,#0b1018 92%); }
+.bio-brand { display: flex; align-items: center; gap: .3em; font-size: 1.2em; font-weight: 600; letter-spacing: -.04em; }
+.bio-brand img { width: 1.5em; }
+.bio-reader { width: 70%; aspect-ratio: 1; position: relative; display: grid; place-items: center; color: var(--mint); }
+.bio-reader::before { position: absolute; content: ""; inset: 11%; border-radius: 50%; background: radial-gradient(#164b4a,#0d272d 65%); box-shadow: 0 0 3em #3bffce29; }
+.bio-orbit { width: 100%; height: 100%; position: absolute; filter: drop-shadow(0 0 .28em #4dffeb96); }
+.bio-print { position: absolute; width: 70%; aspect-ratio: 1; }
+.bio-print svg { position: absolute; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.bio-print .read-print { filter: drop-shadow(0 0 .25em #2affd5c2); }
+.bio-print i { position: absolute; width: 100%; height: .1em; background: #ddffff; box-shadow: 0 0 .6em .08em #51ffdd,0 -.35em 1.5em .26em #48e3c2a6; border-radius: 100%; }
+.bio-screen strong { font-weight: 550; font-size: 1.05em; letter-spacing: -.024em; }
+.bio-fallback { position: absolute; bottom: 3em; font-size: .83em; color: var(--mint); }
+.mobile-session .mobile-verifying { position: absolute; inset: 25% 0 auto; flex-direction: column; justify-content: center; color: var(--mint); }
+.mobile-verifying > span { display: grid; place-items: center; width: 4em; aspect-ratio: 1; margin-bottom: .7em; border-radius: 1.3em;
+  background: radial-gradient(#124341,#0b272e); border: 1px solid #86ffe483; box-shadow: 0 0 2.7em #4ff1d544; }
+.mobile-verifying span svg.lucide { width: 50%; height: 50%; }
+.mobile-verifying code { font: 450 .88em/1.8 var(--mono); }
+.mobile-verifying > div { width: 72%; height: .17em; background: #c2f5fe27; }
+.mobile-verifying i { display: block; height: 100%; background: var(--mint); transform-origin: left; }
+.mobile-verifying small { display: flex; align-items: center; gap: .4em; margin-top: .6em; color: #eafff7; font-size: .97em; }
+
+/* Server identity and the two sets of key material have separate cues. */
+.pq-card { position: absolute; width: 48cqw; left: 2cqw; top: 10.3cqw; padding: 2.9cqw; border-radius: 2.2cqw; overflow: hidden;
+  background: radial-gradient(ellipse at 86% 52%,#15434766,transparent 47%),linear-gradient(148deg,#122432,#0b1520 80%);
+  border: 1px solid #8de5fb67; box-shadow: 0 2cqw 6cqw #0008,inset 0 1px #d5f7ff1c,0 0 0 .6cqw #c0f8fb0a; font-size: 2cqw; }
+.pq-title,.pq-proof,.pq-proof span { display: flex; align-items: center; gap: .55em; }
+.pq-title { font-size: 1.05em; color: #f5fffe; font-weight: 580; letter-spacing: -.023em; }
+.pq-title > svg,.pq-proof > svg { color: var(--mint); width: 1.19em; height: 1.19em; }
+.pq-title code { margin-left: auto; color: #a4bad0; font: 420 .74em var(--mono); }
+.pq-mix { height: 8em; position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2.25em; margin: .85em 0; }
+.pq-source { color: #aad2ff; font: 500 .83em var(--mono); height: 3em; width: 8em; border: 1px solid #8fc2ff55; background: #5498ff13; border-radius: .62em; display: grid; place-items: center; }
+.pq-source:nth-child(2) { color: #87ffdf; border-color: #7bfcd552; background: #54ffc213; }
+.pq-mix > svg { position: absolute; width: calc(100% - 10.1em); height: 100%; top: 0; left: 6.64em; filter: drop-shadow(0 0 .3em #55ebff96); }
+.pq-shield { position: absolute; right: .6em; width: 4.36em; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; color: #9bfff1;
+  border: 1px solid #abffefad; background: radial-gradient(#207169,#10363a 65%); box-shadow: 0 0 0 .25em #3dfff214,0 0 0 .31em #84fff750,0 0 2.1em #5affea63; }
+.pq-shield svg { width: 57%; height: 57%; filter: drop-shadow(0 0 .32em #48ffe5b0); }
+.pq-meter { height: max(1px,.13cqw); background: #b2fffc24; }
+.pq-meter i { display: block; width: 100%; height: 100%; background: linear-gradient(90deg,#84bcff,#71ffd8); transform-origin: left; }
+.pq-proof { padding-top: 1.3em; color: #dbe9f8; font-size: .87em; }
+.pq-proof span { margin-left: auto; color: var(--mint); font-weight: 560; gap: .3em; }
+.pq-proof span svg { width: 1.2em; height: 1.2em; }
+@media (max-width: 620px) {
+  .biometric-field { width: 225%; }
+  .pq-card { width: 85cqw; top: 11cqw; left: 7.5cqw; font-size: 3.54cqw; border-radius: 4.2cqw; padding: 4.9cqw; }
+}

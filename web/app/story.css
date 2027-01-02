@@ -1,0 +1,119 @@
+/* The three tracks move the real HTML screens. Sizes are relative to .device-set.
+   Both device centres are still during the transfer, so the arc can be aligned
+   to the desktop seal and the exact row on the phone without a layout read. */
+.device-set { --closeup: 0; --apart: 0; --mobile: 0; --focus: 0; --agent: 0; isolation: isolate; }
+.desktop-layer {
+  opacity: calc(1 - .95 * var(--focus));
+  transform: translate3d(calc((-13 * var(--apart) - 8 * var(--mobile)) * 1%),0,0)
+    perspective(180cqw) rotateY(calc((-4 * var(--apart) - 7 * var(--mobile)) * 1deg))
+    scale(calc(1 + .035 * var(--closeup) - .22 * var(--apart) - .05 * var(--mobile)));
+}
+/* Keep the mobile terminal at native resolution during its close-up. */
+.phone-layer {
+  --ph: calc(1cqw * (1 - .16 * var(--closeup) + .11 * var(--apart) + .08 * var(--mobile)));
+  --phone-x: calc((12 * var(--closeup) + 2 * var(--apart) - 91 * var(--mobile) - 82.25 * var(--focus)) * .226cqw + 10.4cqw * var(--agent));
+  --phone-y: calc(-3.51cqw * var(--apart));
+  position: absolute; width: calc(22.6 * var(--ph));
+  top: calc(29cqw - 23.4 * var(--ph)); right: calc(11.3cqw - 11.3 * var(--ph));
+  transform: translate3d(var(--phone-x),var(--phone-y),0)
+    perspective(175cqw) rotateY(calc((12 * var(--closeup) + 4 * var(--apart) - 4 * var(--mobile)) * 1deg));
+}
+/* Use whole-pixel translations for sharp text once the phone faces the visitor. */
+@media (min-width: 621px) {
+  .story-frame:is([data-frame="6"],[data-frame="7"]) .phone-layer {
+    transform: translate(round(var(--phone-x), 1px), round(var(--phone-y), 1px));
+  }
+}
+.phone-layer::before { content: ""; position: absolute; inset: -16% -62%; z-index: -1; opacity: var(--mobile);
+  background: radial-gradient(ellipse, #5affd863, #3de6f025 38%, transparent 69%); }
+.host-overlay { position: absolute; inset: 0; background: #0308129c; display: grid; place-items: center; }
+.host-sheet { position: relative; left: 6%; font-size: 1.75cqw; width: 24em; height: 22.4em; border: 1px solid #bfdcff46;
+  border-radius: 1.04em; background: linear-gradient(140deg,#1b2734,#101821 93%); box-shadow: inset 0 1px #ffffff0f,0 1em 3.1em #000b; }
+.host-fields,.sealed-host { position: absolute; inset: 0; border-radius: inherit; padding: 1.38em 1.52em; }
+.sheet-title { display: flex; align-items: center; gap: .62em; font-weight: 610; font-size: 1.22em; letter-spacing: -.025em; line-height: 1.2; }
+.desktop-window .sheet-title svg.lucide { width: 1.05em; height: 1.05em; color: var(--app-mint); }
+.desktop-window .sheet-title > .lucide-x:last-child,.desktop-window .sheet-input > .lucide-chevron-down { margin-left: auto; color: var(--sub); width: .95em; }
+.sheet-label { font-size: .84em; color: #cad4e0; line-height: 1; margin: 1.17em 0 .58em; }
+.sheet-input,.sheet-save { display: flex; align-items: center; gap: .65em; height: 2.38em; border-radius: .52em; position: relative; }
+.sheet-input { background: #090f18; border: 1px solid #d3e5fc24; padding: 0 .86em; font: 480 1em var(--mono); letter-spacing: -.03em; }
+.sheet-input > i { position: absolute; inset: -1px; box-shadow: 0 0 0 1px #64eaca,0 0 0 .2em #64eaca18; border-radius: inherit; }
+.sheet-input .host-icon { width: 1.26em; height: 1.26em; }
+.sheet-split { display: grid; grid-template-columns: 1fr 4.36em; gap: .86em; }
+.identity-value { display: flex; gap: .64em; align-items: center; }
+.identity-value em { color: #adc0d4; font: normal 450 .78em var(--mono); letter-spacing: -.02em; padding: .19em .48em; border-radius: .4em; background: #92b4cf18; }
+.desktop-window .identity-value svg.lucide,.desktop-window .sheet-save svg.lucide-check { width: 1.14em; height: 1.14em; }
+.desktop-window .identity-value svg.lucide { color: var(--app-mint); }
+.sheet-save { margin-top: 1.26em; justify-content: center; color: #032725; font-weight: 635; background: linear-gradient(115deg,#81ffdb,#4aedce); }
+.sheet-save .mouse-tip,.sheet-save .press-wave { left: 69%; top: 59%; }
+.sealed-host { overflow: hidden; background: radial-gradient(ellipse at 50% 47%,#12423f,#0a2229 53%,#0c1b24 85%); box-shadow: inset 0 0 0 1px #7afade7a; }
+.sealed-host .sheet-title { position: relative; font-size: 1em; color: #c9fcf0; }
+.sealed-host .sheet-title span { margin-left: auto; }
+.cipher-stream { white-space: pre; font: 430 .94em/1.74 var(--mono); color: #5effd3; opacity: .28; background: none;
+  position: absolute; left: .5em; top: 3.5em; letter-spacing: .055em; }
+.sealed-host::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0d212b 0%,#0d212bf0 13%, transparent 32%,transparent 62%,#0a1f27e6 77%,#0c1d26); }
+.vault-lock { position: absolute; width: 12.8em; height: 12.8em; margin: -6.4em; left: 50%; top: 45%; z-index: 1; display: grid; place-items: center;
+  background: radial-gradient(circle,#0c4140 33%,#092931e6 52%,#25edc027 53%,transparent 66%); border-radius: 100%; box-shadow: 0 0 3em #3dffdd2b; }
+.vault-lock i { position: absolute; inset: -30%; background: radial-gradient(circle,#62ffcf70,transparent 67%); }
+.vault-dial { position: absolute; width: 100%; fill: none; stroke: #70ffda; filter: drop-shadow(0 0 .32em #40f6dcab); }
+.vault-glyph { position: relative; width: 54%; filter: drop-shadow(0 .25em .65em #0adfbe9c); }
+.cipher-receipt { position: absolute; bottom: 1.47em; width: 100%; left: 0; text-align: center; z-index: 1; }
+.cipher-receipt strong { font-size: 1.26em; letter-spacing: -.025em; font-weight: 590; }
+.cipher-receipt div { margin-top: .28em; color: #78f7dc; font: 450 .86em var(--mono); }
+.sealed-host .sheet-title { z-index: 1; }
+.seal-scan { position: absolute; left: -2%; width: 104%; height: .13em; border-radius: 50%; background: #effffb;
+  box-shadow: 0 0 .22em .1em #5fffcd,0 0 1em .25em #34edc4,0 -.85em 3em .72em #20ffcd98; }
+
+.transfer { position: absolute; left: 36.68cqw; top: 23.26cqw; width: 44.48cqw; height: 12cqw; transform-origin: 0 0; transform: rotate(1deg); }
+.transfer > svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 .3cqw #22ffdf) drop-shadow(0 0 1.08cqw #27fdd5); }
+.cipher-packet { position: absolute; width: 6.4cqw; height: 6.4cqw; margin: -3.2cqw; border-radius: 34%; display: grid; place-items: center;
+  background: linear-gradient(150deg,#dcfff5 5%,#69ffdf 50%,#26cec9); color: #073535; border: .18cqw solid #e9fff8;
+  box-shadow: 0 0 1cqw #66ffda,0 0 3cqw #47ffe4c9,0 0 8cqw #27e2dc8c,inset 0 -.33cqw .6cqw #1577732a; }
+.cipher-packet svg { width: 53%; height: 53%; stroke-width: 2.15; }
+.sync-receipt { position: absolute; display: flex; left: 54%; top: -19%; padding: .58em 1em; border-radius: 40px; font-size: 1.55cqw; font-weight: 550;
+  align-items: center; gap: .45em; background: #0d2c2d; color: #95ffe4; border: 1px solid #6dffd180; box-shadow: 0 0 3em #50eaca33; }
+.sync-receipt svg { width: 1.2em; height: 1.2em; }
+.connection-receipt { position: absolute; top: 14.6cqw; left: 11cqw; width: 36cqw; padding: 3cqw; border-radius: 2cqw; font-size: 2.2cqw;
+  background: linear-gradient(135deg,#123532fa,#0a1b22fa 76%); border: 1px solid #7efcdf69; color: #f4fff9; display: grid; grid-template-columns: auto 1fr;
+  gap: 2.1cqw; align-items: center; box-shadow: 0 1.2cqw 5.6cqw #010608b8,inset 0 1px #ffffff17; }
+.connection-receipt strong { font-weight: 600; letter-spacing: -.026em; }
+.connection-check { display: grid; place-items: center; width: 5.5cqw; height: 5.5cqw; background: var(--mint); color: #053b30; border-radius: 50%; box-shadow: 0 0 2.6cqw #52ffcc42; }
+.connection-check svg { width: 58%; height: 58%; stroke-width: 2.4; }
+.connection-receipt code { display: block; margin-top: .2em; color: #add6d1; font: 440 .75em var(--mono); }
+.connection-keys { grid-column: 1/-1; display: flex; align-items: center; border-top: 1px solid #92fff526; padding-top: 1.16em; gap: .68em; font: 480 .72em var(--mono); color: var(--mint); }
+.connection-keys svg { width: 1.33em; height: 1.33em; }
+@media (max-width: 620px) {
+  .desktop-layer { opacity: calc(1 - var(--mobile)); transform: translate3d(calc((-22 * var(--apart) - 18 * var(--mobile)) * 1%),calc(8% * (var(--closeup) + var(--apart))),0)
+    perspective(170cqw) rotateY(calc(-5deg * var(--apart))) scale(calc(1 + .14 * var(--closeup) - .28 * var(--apart))); }
+  .phone-layer {
+    --ph: calc(1.43cqw * (1 - .14 * var(--closeup) - .02 * var(--apart) + var(--extra-zoom, .12) * var(--mobile)));
+    top: calc(43.462cqw - 23.4 * var(--ph)); right: calc(16.159cqw - 11.3 * var(--ph));
+    transform: translate3d(calc((51 * var(--closeup) - 104.7 * var(--mobile)) * .3232cqw),calc(-6.02cqw * var(--mobile)),0);
+  }
+  .host-sheet { font-size: 2.45cqw; left: 0; }
+  .transfer { left: 26.6cqw; top: 33.1cqw; width: 47.45cqw; height: 15cqw; transform: rotate(10.5deg); }
+  .cipher-packet { width: 10cqw; height: 10cqw; margin: -5cqw; }
+  .sync-receipt { font-size: 2.55cqw; left: 32%; top: -23%; rotate: -10.5deg; }
+  .connection-receipt { display: none; }
+}
+@media (max-width: 620px) and (max-aspect-ratio: 3/5) {
+  .phone-layer { --extra-zoom: .34; }
+}
+@media (max-width: 620px) and (min-height: 740px) and (max-aspect-ratio: 1/2) {
+  .phone-layer { --extra-zoom: .58; }
+}
+
+.aurora-field { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  mask-image: linear-gradient(transparent 8%, #000 38%, #000 72%, transparent 98%); }
+.aurora-field > svg { position: absolute; top: 0; width: 100%; height: 142%; }
+.aurora-field i { position: absolute; inset: 0;
+  background: radial-gradient(ellipse 46% 49% at 4% 43%, #34ffcd5c,transparent 78%),radial-gradient(ellipse 46% 49% at 96% 43%, #3bd6ff5c,transparent 78%); }
+.near-stars { filter: drop-shadow(0 0 3px #57ffe7); }
+.path-head { position: absolute; width: 0; height: 0; }
+.packet-wake { width: 17cqw; max-width: none; height: 10.2cqw; position: absolute; right: 0; top: -5.1cqw; overflow: visible;
+  transform-origin: right center; filter: drop-shadow(0 0 .32cqw #47ffeb); }
+.packet-impact { position: absolute; top: 0; left: 100%; margin: -7cqw; width: 14cqw; aspect-ratio: 1; border-radius: 50%;
+  box-shadow: 0 0 1.3cqw #8affe1,inset 0 0 1.6cqw #2cefd4a1; border: .13cqw solid #c8fffb;
+  background: radial-gradient(transparent 28%, #5affdf35 68%, transparent 71%); }
+@media (max-width: 620px) {
+  .packet-wake { width: 22cqw; height: 13.2cqw; top: -6.6cqw; }
+}

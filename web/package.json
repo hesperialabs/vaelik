@@ -1,0 +1,38 @@
+{
+  "name": "vaelik-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build",
+    "build:preview": "VAELIK_PAGES_PREVIEW=1 next build && cp cloudflare/_headers cloudflare/_redirects cloudflare/robots.txt out/",
+    "start": "next start -H 127.0.0.1",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "6.0.1",
+    "@fontsource-variable/jetbrains-mono": "6.0.3",
+    "lucide-react": "1.98.0",
+    "motion": "15.1.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "simple-icons": "16.42.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "playwright-core": "1.66.0",
+    "postcss": "8.5.35",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}

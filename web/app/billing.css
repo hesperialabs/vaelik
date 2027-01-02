@@ -1,0 +1,62 @@
+/* The rate switch, the month marks and the crossed annual cost describe
+   the same choice. The numbers themselves are always the quoted prices. */
+.plans.section-pad { padding-top: clamp(72px,8svh,118px); }
+.billing-control { width: min(100%,336px); }
+.plans .period-switch { width: 100%; display: grid; }
+.payment-schedule { display: flex; align-items: center; gap: 15px; margin: 14px 3px 3px;
+  font-size: 14px; line-height: 1.22; color: #bdccdb; }
+.payment-schedule > span { white-space: nowrap; }
+.payment-schedule[data-period-view=year] > span { color: var(--mint); }
+.month-track { flex: 1; display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 3px; }
+.month-track i { height: 9px; background: linear-gradient(140deg,#668398,#3e596f); border-radius: 2px; transform-origin: center; }
+.payment-schedule[data-period-view=year] i { background: linear-gradient(140deg,#a1cbdc,#6c90a1); }
+.payment-schedule .month-track [data-included=true] { background: var(--mint); box-shadow: 0 0 13px #50ffce4d; }
+.price-reference { display: inline-block; font-size: 18px; letter-spacing: -.04em; position: relative;
+  white-space: nowrap; margin-left: auto; font-weight: 520; color: #b2c3d1; }
+.price-reference::after { content: ""; position: absolute; height: 1.5px; left: 0; right: 0; top: 50%; background: var(--mint);
+  transform-origin: center; rotate: -15deg; }
+.plan-grid[data-billing=year] article:not(:first-child) { border-color: #76dfcf57; }
+.plan-grid[data-billing=year] article[data-plan=Sync] { border-color: #62efcaac; }
+@media (prefers-reduced-motion:no-preference) {
+  .payment-schedule[data-visible=true] .month-track i { animation: payment-mark .54s cubic-bezier(.19,.74,.26,1) backwards; }
+  .payment-schedule[data-visible=true] i[data-included=true] { animation-name: bonus-mark; }
+  .price-reference { animation: comparison-in .36s calc(.17s + var(--delay)) ease-out backwards; }
+  .price-reference::after { animation: year-saving .37s calc(.45s + var(--delay)) cubic-bezier(.22,.87,.25,1) backwards; }
+  .plan-grid[data-billing=year] .plan-note b { display: inline-block; animation: saving-in .51s calc(.44s + var(--delay)) ease-out backwards; }
+  .plan-grid[data-billing=year] article:not(:first-child)::before {
+    content: ""; position: absolute; inset: -1px 16px auto; height: 2px; opacity: 0;
+    pointer-events: none; background: linear-gradient(90deg,transparent 40%,#6afdde 67%,#f3fdfc 73%,transparent 84%) 0 / 300% 100%;
+    filter: drop-shadow(0 2px 6px #47ffe4); animation: pricing-signal .98s var(--delay) ease-in-out;
+  }
+  @keyframes payment-mark { from { scale: .32 .18; opacity: .4; } 54% { scale: .92 1.46; } }
+  @keyframes bonus-mark { from { transform: rotateX(92deg); background: #44657c; } 58% { transform: rotateX(0) scaleY(1.75); } }
+  @keyframes pricing-signal { from { background-position: 115%; } 22%,66% { opacity: 1; } to { background-position: 10%; } }
+  @keyframes comparison-in { from { transform: translateX(-6px); opacity: .2; } }
+  @keyframes year-saving { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes saving-in { from { transform: translateY(4px); color: #91a5b8; } 65% { color: #ddfff7; text-shadow: 0 0 15px #64f7d9af; } }
+}
+@media (min-width:1131px) and (max-height:820px) {
+  .plans.section-pad { padding-top: 42px; }
+  .plans .tagline { margin-bottom: 10px; }
+  .pricing-head .title { font-size: clamp(45px,7.25svh,58px); }
+  .pricing-head .intro { margin-top: 11px; font-size: 17px; }
+  .plan-grid { margin-block: 29px 17px; }
+  .plan-grid article { padding-block: 22px; }
+  .plan-grid .plan-price { margin-top: 23px; }
+  .plan-grid .button { margin-block: 20px; }
+  .plan-grid ul { gap: 9px; padding-top: 19px; }
+}
+@media (max-width:900px) {
+  .payment-schedule { margin-top: 10px; font-size: 13px; }
+  .month-track i { height: 7px; }
+  .billing-control { width: min(100%,380px); }
+  .plan-grid .button,.plan-grid article { scroll-margin-top: 118px; }
+  .billing-control { background: linear-gradient(var(--bg) 45%,#060a0ff7 90%,transparent); }
+}
+@media (max-width:620px) {
+  .plans.section-pad { padding-top: 60px; }
+  .billing-control { width: 100%; }
+  .plans .period-switch { width: 100%; }
+  .payment-schedule { margin: 8px 3px 5px; }
+  .price-reference { font-size: 17px; }
+}

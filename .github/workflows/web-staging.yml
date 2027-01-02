@@ -1,0 +1,134 @@
+name: Web staging
+
+# Only web changes on main replace the public preview. PRs just check the export.
+on:
+  push:
+    branches: [main]
+    paths: ["web/**"]
+  pull_request:
+    branches: [main]
+    paths: ["web/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never interrupt an upload. A newer push can replace a queued build.
+concurrency:
+  group: web-staging-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      web_tree: ${{ steps.version.outputs.tree }}
+    defaults:
+      run:
+        working-directory: web
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: web
+      - id: version
+        run: |
+          tree=$(git rev-parse HEAD:web)
+          echo "tree=$tree" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build:preview
+      - name: Check the static preview
+        run: |
+          for file in es.html en.html es/{seguridad,enterprise,descargar,desde-termius}.html en/{security,enterprise,download,from-termius}.html; do
+            test -s "out/$file"
+          done
+          grep -Fxq '/ /es 302' out/_redirects
+          grep -Eiq 'X-Robots-Tag:.*noindex' out/_headers
+          grep -Fxq 'Disallow: /' out/robots.txt
+          test ! -e out/_worker.js
+          test ! -e out/functions
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name != 'pull_request'
+        with:
+          name: web-static
+          path: web/out
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: github.repository == 'hesperialabs/vaelik' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: web-staging
+      url: https://staging.vaelik-preview.pages.dev/es
+    steps:
+      # This runner receives only static output. It never checks out the site or runs its build scripts.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: web-static
+          path: site
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install Wrangler without credentials
+        run: npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund --ignore-scripts wrangler@4.177.0
+      - name: Skip old runs if web has since changed on main
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_TREE: ${{ needs.build.outputs.web_tree }}
+        run: |
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/main" --jq '.tree[] | select(.type == "tree" and .path == "web") | .sha')
+          if [[ -n "$latest" && "$latest" == "$BUILD_TREE" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping a superseded web build." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload only to vaelik-preview / staging
+        if: steps.latest.outputs.current == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_API_TOKEN:?Missing web-staging token}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing web-staging account ID}"
+          # Fail closed if the project has been renamed, reconfigured for production or given a custom domain.
+          curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/vaelik-preview" |
+            jq -e '.success == true and .result.name == "vaelik-preview" and
+              .result.subdomain == "vaelik-preview.pages.dev" and .result.production_branch == "main" and
+              all(.result.domains[]; . == "vaelik-preview.pages.dev")' >/dev/null
+          "$RUNNER_TEMP/tools/node_modules/.bin/wrangler" pages deploy site \
+            --project-name=vaelik-preview --branch=staging --commit-hash="$GITHUB_SHA" --no-bundle
+      - name: Verify the public preview without a login
+        if: steps.latest.outputs.current == 'true'
+        run: |
+          base=https://staging.vaelik-preview.pages.dev
+          for lang in es en; do
+            for attempt in {1..24}; do
+              if curl -fsS --max-time 10 "$base/$lang" -o "$RUNNER_TEMP/page" && cmp -s "site/$lang.html" "$RUNNER_TEMP/page"; then
+                break
+              fi
+              if [[ "$attempt" == 24 ]]; then
+                echo "::error::The public preview at $base/$lang does not match the uploaded page."
+                exit 1
+              fi
+              sleep 5
+            done
+            echo "- [$lang]($base/$lang)" >> "$GITHUB_STEP_SUMMARY"
+          done

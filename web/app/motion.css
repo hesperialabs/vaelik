@@ -1,0 +1,56 @@
+.trace-signal { filter: drop-shadow(0 0 4px #4beae4) drop-shadow(0 0 9px #47d3ff); }
+
+@media (prefers-reduced-motion: reduce) {
+  .vault-traces { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Short touches on the controls are independent of the two long stories. */
+  .dropdown:not([hidden]) { animation: open-menu .2s ease-out; }
+  @keyframes open-menu { from { opacity: .4; transform: translateY(-4px); } }
+  .install-platforms a svg,.platform-list a svg,.workspace-nav a svg,.button svg { transition: transform .24s ease; }
+  :is(.platform-list,.workspace-nav,.install-platforms) a:is(:hover,:focus-visible) svg { transform: translateY(-3px); }
+  .button:is(:hover,:focus-visible) :is(.lucide-arrow-right,.lucide-arrow-up-right) { transform: translateX(2px); }
+  .button:is(:hover,:focus-visible) .lucide-download { transform: translateY(2px); }
+  .install-platforms a,.workspace-nav a,.demo-hosts button,.demo-tunnels button,.server-pick button { transition: background .25s, border-color .25s, color .25s; }
+  .demo-hosts + .demo-term > div { animation: terminal-line .24s ease-out backwards; }
+  .demo-hosts + .demo-term > div:nth-child(n+3) { animation-delay: .1s; }
+  .demo-hosts + .demo-term > div:nth-child(n+5) { animation-delay: .23s; }
+  .demo-hosts + .demo-term > div:nth-child(n+7) { animation-delay: .38s; }
+  @keyframes terminal-line { from { opacity: .05; transform: translateY(3px); } }
+  .demo-window .sample-file { position: relative; animation: file-land .45s cubic-bezier(.2,.83,.3,1); }
+  .sample-file::after { content: ""; position: absolute; inset: auto 0 0; background: var(--mint); height: 1px; transform-origin: left;
+    animation: file-progress .62s ease-out forwards; }
+  @keyframes file-progress { from { transform: scaleX(0); } 72% { transform: scaleX(1); } to { opacity: 0; } }
+  @keyframes file-land { from { opacity: .27; transform: translateX(-20%); } }
+  .demo-tunnels > div:has([aria-pressed=true]) > svg,.demo-tunnels > div:has([aria-pressed=true]) code svg { color: var(--mint); }
+  .demo-tunnels > div:has([aria-pressed=true]) code svg { animation: arrow-flight .58s ease-out; }
+  @keyframes arrow-flight { from { transform: translateX(-5px); opacity: .3; } 60% { transform: translateX(4px); } }
+  .demo-snippet label > span:not(.host-icon),.import-list label > .lucide-check,.server-pick .lucide-check,.exchange-result > div { animation: reveal .28s ease-out backwards; }
+  .demo-snippet label:nth-child(3) > span:last-child { animation-delay: .08s; }
+  .demo-snippet label:nth-child(4) > span:last-child { animation-delay: .16s; }
+  .detail-top .split-detail > div:first-child { animation: detail-intro .57s cubic-bezier(.17,.76,.22,1); }
+  .detail-top .panel { animation: detail-intro .63s cubic-bezier(.17,.76,.22,1) .07s backwards; }
+  @keyframes detail-intro { from { transform: translateY(12px); } }
+
+  /* On entry only, with normal content and no placeholders on older engines. */
+  @supports (animation-timeline: view()) {
+    .layers > div,.feature-grid article,.workspace .title,.pricing-head,.sync-copy,.closing .wrap > :is(h2,p) {
+      animation: section-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .demo-window,.plan-grid article,.enterprise-strip,.compare table {
+      animation: window-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 48%;
+    }
+    .plan-grid article:nth-child(2) { animation-range: entry 0% entry 55%; }
+    .plan-grid article:nth-child(3) { animation-range: entry 0% entry 62%; }
+    .plan-grid article:nth-child(4) { animation-range: entry 0% entry 69%; }
+    .tech-grid { animation: grid-depth linear both; animation-timeline: view(); }
+    @keyframes section-in { from { translate: 0 15px; } to { translate: 0; } }
+    @keyframes window-in { from { transform: translateY(28px) scale(.985); } to { transform: none; } }
+    @keyframes grid-depth { from { transform: translateY(7%); } to { transform: translateY(-7%); } }
+  }
+}
