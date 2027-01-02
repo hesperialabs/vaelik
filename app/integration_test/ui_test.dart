@@ -1566,8 +1566,8 @@ done
     await tester.pump();
     expect(
       find.text('El puerto va de 1 a 65535.'),
-      findsOneWidget,
-      reason: 'off the field once it is typed in; still in the footer',
+      findsNothing,
+      reason: 'a corrected port clears both the field and footer warnings',
     );
     await _reveal(tester, field('host.group'));
     await tester.tap(field('host.group'));
@@ -4950,13 +4950,14 @@ Host db
 
     // A command: what it answered, and nothing after.
     await tester.tap(field('log.command.0'));
-    await _until(
-      tester,
-      () =>
-          v.currentCommand == 0 &&
-          v.terminal.session.screenText().contains('logged-42\n'),
-      'the first command',
-    );
+    await _until(tester, () {
+      // The selected command changes before the native seek finishes.
+      // The previous frame may still contain both commands.
+      final screen = v.terminal.session.screenText();
+      return v.currentCommand == 0 &&
+          screen.contains('logged-42\n') &&
+          !screen.contains('second-2');
+    }, 'the player to seek to the end of the first command');
     expect(v.terminal.session.screenText(), isNot(contains('second-2')));
 
     // Kept, with a note.
