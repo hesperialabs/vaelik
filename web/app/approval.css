@@ -1,0 +1,114 @@
+/* The same terminal and phone stay on stage. The request crosses the gap
+   between them, then a single approval returns to the desktop client. */
+.relay-window,.phone-approval,.approval-notification {
+  position: absolute;
+  color: #f5f8fc;
+  background: linear-gradient(145deg,#192734,#101923 76%);
+  border: 1px solid #c7e2ff40;
+  box-shadow: 0 1.4em 3em #020507a6, inset 0 1px #ffffff12, 0 0 0 .25em #cbffff09;
+  letter-spacing: -.018em;
+}
+.relay-window {
+  top: 7.3cqw; left: 2cqw; width: 48cqw; height: 36.4cqw;
+  border-radius: 2cqw; font-size: 1.95cqw; overflow: hidden;
+  display: flex; flex-direction: column; transform-origin: 45% 60%;
+}
+.relay-title,.relay-protocol,.relay-terminal > div,.relay-status,.relay-status span,.approval-notification > div,
+.approval-call > div,.approval-options button,.approval-response { display: flex; align-items: center; gap: .5em; }
+.relay-title,.approval-notification > div { font-weight: 620; letter-spacing: -.025em; }
+.relay-window .relay-title { height: 3.07em; border-bottom: 1px solid #b6d7ff20; padding: 0 1.2em; flex: none; }
+.relay-window .traffic { margin-right: .48em; }
+.relay-window svg,.phone-approval svg,.approval-notification svg { width: 1.15em; height: 1.15em; flex: none; }
+.relay-title > svg,.approval-notification > div > svg { color: #a2ceff; }
+.relay-protocol { margin-left: auto; color: #b2c6dc; font: 490 .8em var(--mono); letter-spacing: .03em; }
+.relay-protocol svg { width: 1.27em; height: 1.27em; }
+.relay-thread { padding: 1em 1.28em; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.relay-question { align-self: flex-end; padding: .59em .9em; background: #203349; color: #e2efff; font-size: .94em;
+  border: 1px solid #7dbeff2b; border-radius: .97em .97em .18em .97em; }
+.relay-terminal,.approval-call { border-radius: .74em; background: #070e16; border: 1px solid #c6def829; color: #bbcbdd; }
+.relay-terminal { position: relative; overflow: hidden; height: 8.54em; padding: .78em 1.1em; font: 450 .89em/1.54 var(--mono); }
+.relay-terminal > div,.approval-call > div { white-space: nowrap; font: 470 .91em var(--mono); }
+.relay-terminal > div > span { margin-left: auto; color: #93abc5; font-size: .91em; }
+.relay-terminal > code,.approval-call > code { display: block; font: 500 1.1em/1.45 var(--mono); color: #f4f9ff; margin-top: .55em; }
+.relay-terminal b,.approval-call b { color: var(--mint); font-weight: 500; }
+.relay-terminal > pre { margin-top: .36em; font: 430 .96em/1.42 var(--mono); color: #d2e5f9; }
+.relay-terminal > i { position: absolute; inset: auto 0 0; height: .13em; background: var(--mint); transform-origin: left; }
+.relay-status { height: 1.65em; font-size: .93em; color: #ffda91; font-weight: 510; }
+.relay-status span { width: 100%; color: var(--mint); }
+.relay-status code { margin-left: auto; font: 470 .85em var(--mono); }
+[data-approval="running"] .relay-status { color: #afdaff; }
+[data-approval="approved"] .relay-status { color: var(--mint); }
+[data-approval="denied"] :is(.relay-status,.approval-response) { color: #ffafa5; }
+.approval-link { position: absolute; left: 50cqw; top: 21.92cqw; width: 15.6cqw; height: 7.16cqw; color: #87c9ff; }
+.approval-link svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 .45cqw #43caffb0); }
+.approval-signal { position: absolute; top: 50%; translate: -50% -50%; width: 1.28cqw; aspect-ratio: 1; border-radius: 50%; background: #f1feff;
+  box-shadow: 0 0 .2cqw .23cqw #89ecff, 0 0 1.5cqw .5cqw #57acff, 0 0 3cqw 1.1cqw #3997ffc2; }
+[data-approval="approved"] .approval-signal { box-shadow: 0 0 .2cqw .2cqw #95ffed,0 0 1.6cqw .62cqw #3fffd3,0 0 3cqw 1.4cqw #17f7be99; }
+
+.story-frame[data-frame="7"] .phone-layer { z-index: 1; }
+.approval-shade { position: absolute; inset: calc(.82 * var(--ph)); border-radius: calc(3.17 * var(--ph));
+  background: linear-gradient(#070d15aa,#07111dec); }
+.approval-notification { display: none; }
+.phone-approval {
+  left: 50%; translate: -50% 0; bottom: calc(2 * var(--ph)); width: max(218px, 90%);
+  padding: 1.05em .92em .62em; overflow: hidden; border-radius: 1.46em;
+  font-size: max(14px, calc(1.32 * var(--ph))); line-height: 1.35;
+  background: linear-gradient(150deg,#1c2b3b 0%,#101c29 65%,#111f2a);
+  border-color: #9bcfff57;
+}
+.phone-approval:not([inert]) { pointer-events: auto; }
+.phone-approval::before { content: ""; display: block; width: 2.4em; margin: -.48em auto .96em; border-radius: .2em; height: .2em; background: #92a9be7a; }
+.phone-approval .relay-title { font-size: 1.09em; }
+.phone-approval strong { display: block; font-size: 1.07em; font-weight: 575; margin-block: 1.08em .6em; letter-spacing: -.035em; }
+.approval-call { padding: .91em .78em; }
+.approval-call > div { font-size: .89em; }
+.approval-call > code { font-size: 1.18em; }
+.approval-options { margin-top: 1.2em; display: grid; gap: .25em; }
+.approval-options button,.approval-response {
+  justify-content: center; position: relative; width: 100%; height: max(44px, 2.98em);
+  border-radius: .73em; font-weight: 580; color: #d3e2ef; letter-spacing: -.018em;
+}
+.approval-options button:hover { background: #ffffff0c; }
+.approval-options .approval-allow { background: var(--mint); color: #062523; box-shadow: 0 .23em 1.1em #19ffc21c, inset 0 1px #fff9; }
+.approval-options .approval-allow:hover { background: #9bffe6; }
+.approval-touch,.approval-allow .press-wave { pointer-events: none; left: 89%; top: 50%; }
+.approval-touch { position: absolute; width: 1.55em; aspect-ratio: 1; margin: -.775em; border-radius: 50%;
+  background: #ffffffb8; border: 2px solid white; box-shadow: 0 0 0 .25em #09233728, 0 .14em .48em #061b2b75; }
+.approval-allow .press-wave { width: 3.4em; margin: -1.7em; background: #e1fffe9c; border-width: .16em; }
+.approval-response { color: var(--mint); font-weight: 580; font-size: .94em; height: max(44px,3.17em); }
+.approval-flash { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 86%,#42ffcd52,transparent 69%); }
+[data-approval="approved"] .phone-approval,[data-approval="result"] .phone-approval { border-color: #70ffdb70; }
+
+/* On narrow screens the agent first arrives as a native notification.
+   The decision expands past the bezel when the scaled screen is too small. */
+@media (max-width: 620px) {
+  .agent-request { display: none; }
+  .approval-notification { display: block; width: max(208px, 88%); translate: -50% 0; left: 50%; top: 13%;
+    padding: .9em 1em; border-radius: 1.16em; font-size: 14px; line-height: 1.4; }
+  .approval-notification > div { margin-bottom: .42em; }
+  .phone-approval { width: clamp(224px,65vw,278px); font-size: clamp(14px,4vw,16px); }
+}
+@media (max-height: 715px), (min-width: 621px) and (max-width: 790px) {
+  .phone-approval { font-size: 14px; padding-block: .92em .32em; }
+  .phone-approval::before { margin-bottom: .54em; }
+  .phone-approval strong { margin-block: .58em .46em; }
+  .approval-call { padding: .58em .75em; }
+  .approval-call > code { margin-top: .21em; }
+  .approval-options { margin-top: .72em; gap: .05em; }
+}
+@media (max-height: 629px) {
+  .phone-approval { bottom: .7em; padding-block: .64em .28em; }
+  .phone-approval::before { display: none; }
+  .phone-approval strong { margin-block: .35em; }
+  .approval-options { margin-top: .55em; }
+  .approval-options button,.approval-response { height: 37px; }
+}
+/* The phone owns the right column of the landscape player. */
+@media (min-width: 560px) and (max-height: 519px) {
+  .story-frame[data-frame="7"] :is(.desktop-layer,.agent-request) { display: none; }
+  .story-frame[data-frame="7"] .phone-layer {
+    --ph: clamp(5px, calc((100svh - 94px) / 46.8), 9px);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+  .phone-approval { width: min(260px, calc(100vw - var(--panel-width) - 24px)); }
+}

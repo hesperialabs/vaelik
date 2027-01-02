@@ -1,0 +1,131 @@
+/* The download link and its hit area stay fixed throughout the jump. */
+.closing {
+  --wolf-height: clamp(106px,9.55vw,140px);
+  --download-width: 213px;
+  --landing-gap: 20px;
+  --ground: clamp(61px,5vw,83px);
+  position: relative; text-align: center; isolation: isolate; overflow: clip;
+  background: radial-gradient(ellipse 62% 90% at 50% 88%,#114043a6,#09151f6b 54%,transparent);
+}
+.closing::before,.closing::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+.closing::before { background: url(/aurora.webp) center 84% / cover; opacity: .64;
+  mask-image: linear-gradient(transparent 2%,#000 64%,#000 83%,transparent 100%); }
+.closing::after { background: radial-gradient(ellipse 50% 93% at 50% 50%,#06121bc7 11%,#071420ac 51%,transparent 83%); }
+.closing .wrap { position: relative; border-top: 1px solid var(--stroke); padding: clamp(70px,6.5vw,98px) 0 var(--ground); }
+.closing .intro { margin: 18px auto 0; color: #c5d7e6; }
+.closing .title { text-wrap: balance; }
+.closing-action { position: relative; display: flex; gap: var(--landing-gap); align-items: flex-end; justify-content: center;
+  height: calc(1.35 * var(--wolf-height) + 6px); margin-inline: auto; }
+.closing-action::before { content: ""; pointer-events: none; position: absolute; inset: auto 0 -8px; height: 17px;
+  background: radial-gradient(ellipse 48% 35% at center,#69f3d436,transparent),
+    linear-gradient(90deg, transparent 6%,#88faeb70 48%,#88faeb48 67%, transparent 94%) center / 100% 1px no-repeat; }
+.closing-action .button { position: relative; overflow: hidden; width: var(--download-width); min-height: 54px;
+  font-size: 17px; margin-bottom: calc(.21 * var(--wolf-height)); z-index: 1; }
+.wolf-seat { position: relative; width: calc(.68 * var(--wolf-height)); height: var(--wolf-height); flex: none; }
+.wolf {
+  --stride: clamp(4px,50vw - (var(--download-width) + var(--landing-gap)) / 2 - var(--wolf-height) * .71,min(22vw,330px));
+  position: relative; display: block; width: 100%; height: 100%;
+}
+.wolf-travel { position: absolute; top: 0; left: 50%; width: var(--stride); height: 100%; pointer-events: none; }
+.wolf-actor,.wolf-shadow,.wolf-settle { position: absolute; bottom: 0; left: 0; translate: -50% 0; }
+.wolf-actor { width: var(--wolf-height); height: 100%; pointer-events: auto; }
+.wolf-actor > * { position: absolute; max-width: none; }
+.wolf-portrait { left: 50%; bottom: -8%; translate: -56% 0; height: 104%; width: auto; }
+.wolf-emblem { width: 111%; height: 111%; left: -5.5%; bottom: -1%; filter: drop-shadow(0 0 22px #40ffcf45); }
+.wolf-shadow { width: calc(.86 * var(--wolf-height)); height: 11%;
+  background: radial-gradient(ellipse at center, #02060bf2, #050d15aa 38%, transparent 72%); bottom: -5%; }
+.wolf-settle { opacity: 0; width: 200%; height: 8%; background: radial-gradient(ellipse, #e6ffff,#48ffdb9e 12%,transparent 68%); }
+.wolf-hello { position: absolute; left: 47%; bottom: calc(100% + 6px); translate: -50% 0; padding: 5px 12px;
+  font-size: 14px; font-weight: 540; color: #eefff9; white-space: nowrap; border: 1px solid #84e5d046;
+  background: #112933; border-radius: 12px 12px 3px; animation: reveal .28s ease-out both; }
+.wolf-emblem,.wolf-flash,.wolf-frames { display: none; }
+@media (min-width:981px) and (min-height:750px) {
+  .closing::before { background-size: 100% auto; background-position-y: 73%; }
+}
+@media (max-width:760px) {
+  .closing { --wolf-height: clamp(87px,17vw,106px); --ground: 46px; --landing-gap: 13px; --download-width: 200px; }
+  .closing .wrap { padding-top: 65px; }
+  .closing .intro { font-size: 17px; max-width: 34ch; text-wrap: balance; }
+  .closing-action { margin-top: 11px; height: calc(1.47 * var(--wolf-height) + 11px); }
+  .closing-action .button { font-size: 16px; min-height: 50px; margin-bottom: 11px; }
+}
+@media (max-width:500px) {
+  .closing { --wolf-height: clamp(75px,22.4vw,93px); --download-width: 184px; --landing-gap: 15px; }
+  .closing .title { font-size: min(9.2vw,39px); }
+  .closing .intro { margin-top: 15px; font-size: 16px; }
+  .closing-action { padding-right: 14px; }
+  .closing-action .button { font-size: 15px; padding-inline: 8px; gap: 7px; min-height: 47px; }
+  .wolf-hello { left: 19%; font-size: 13px; }
+}
+
+/* The atlas is three by three, with each frame anchored on its support
+   paw or its centre of gravity in flight. Translation and gravity run at
+   display refresh rate, independently of the nine discrete poses. */
+@media (prefers-reduced-motion:no-preference) {
+  .wolf:not([data-motion=landed]) .wolf-travel { transform: translateX(100%); }
+  .wolf:not([data-motion=landed]) .wolf-emblem { display: block; }
+  .wolf:not([data-motion=landed]) .wolf-portrait { opacity: 0; }
+  .wolf[data-motion=leaping] .wolf-travel { animation: wolf-cross .63s 1.64s cubic-bezier(.3,.06,.58,.99) both; }
+  .wolf[data-motion=leaping] .wolf-emblem {
+    mask-image: linear-gradient(#000 42%,transparent 58%); mask-size: 100% 250%;
+    animation: mark-to-wolf .54s ease-out both, wolf-wipe .75s .51s ease-in-out both;
+  }
+  .wolf[data-motion=leaping] .wolf-flash { display: block; inset: auto -32% 0; height: 28%; opacity: 0;
+    background: radial-gradient(ellipse at center,#fff,#a9fffe 8%,#43ffdf99 24%,transparent 62%);
+    mix-blend-mode: screen; animation: wolf-scan .75s .51s ease-in-out both; }
+  .wolf[data-motion=leaping] .wolf-shadow { animation: wolf-airborne .68s 1.61s ease-in-out both; }
+  .wolf[data-motion=leaping] .wolf-actor { animation: wolf-arc .5s 1.724s linear both; }
+  .wolf[data-motion=leaping] .wolf-portrait {
+    mask-image: linear-gradient(transparent 42%,#000 58%); mask-size: 100% 250%;
+    animation: wolf-wipe .75s .51s ease-in-out both, wolf-unveil 2.68s steps(1,end) both;
+  }
+  .wolf[data-motion=leaping] .wolf-frames { display: block; width: 160%; height: 106.667%; left: 50%; bottom: 0;
+    background-size: 300% 300%; background-repeat: no-repeat; opacity: 0;
+    animation: wolf-stride 1s 1.435s steps(1,end) forwards; }
+  .wolf[data-motion=leaping] .wolf-settle { bottom: -4%; width: calc(2.65 * var(--wolf-height));
+    animation: wolf-settle .68s 2.14s ease-out both; }
+  .closing-action:has([data-motion=leaping]) .button::after { content: ""; pointer-events: none; position: absolute; inset: 0;
+    background: linear-gradient(115deg,transparent 24%,#ffffffa1 50%,transparent 78%);
+    animation: download-light .73s 2.18s cubic-bezier(.32,.12,.26,.99) both; }
+  .wolf[data-motion=landed] .wolf-actor { transition: transform .32s cubic-bezier(.21,.87,.32,1.35); }
+  .wolf[data-motion=landed]:is(:hover,:focus-visible) .wolf-actor { transform: translateY(-4px); }
+  @keyframes mark-to-wolf {
+    0% { transform: translateY(8%) scale(.77); opacity: .5; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  @keyframes wolf-wipe { from { mask-position: 0 0%; } to { mask-position: 0 100%; } }
+  @keyframes wolf-scan {
+    0% { opacity: 0; transform: translateY(140%) scaleX(.5); }
+    33%,66% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-500%) scaleX(.46); }
+  }
+  @keyframes wolf-unveil {
+    0%,90.86%,100% { opacity: 1; }
+    53.54% { opacity: 0; }
+  }
+  @keyframes wolf-cross { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  @keyframes wolf-airborne { 51% { opacity: .28; scale: .66 .94; } }
+  @keyframes wolf-arc {
+    from { transform: translateY(0); animation-timing-function: cubic-bezier(.333,.667,.667,1); }
+    49% { transform: translateY(-55%); animation-timing-function: cubic-bezier(.333,0,.667,.333); }
+    to { transform: translateY(0); }
+  }
+  @keyframes wolf-stride {
+    0%  { opacity: 1; background-position: 0 0; translate: -46% 12%; }
+    10% { background-position: 50% 0; translate: -41% 12%; }
+    22% { background-position: 100% 0; translate: -43% 12%; }
+    31% { background-position: 0 50%; translate: -45% 11%; }
+    43% { background-position: 50% 50%; translate: -43% 21%; }
+    58% { background-position: 100% 50%; translate: -42% 20%; }
+    70% { background-position: 0 100%; translate: -39% 10%; }
+    80% { background-position: 50% 100%; translate: -36% 10%; }
+    92% { background-position: 100% 100%; translate: -52% 9%; }
+    100% { opacity: 0; }
+  }
+  @keyframes wolf-settle {
+    0% { opacity: 0; transform: scale(.06); }
+    20% { opacity: .86; }
+    100% { opacity: 0; transform: scale(1.4,.2); }
+  }
+  @keyframes download-light { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+}
