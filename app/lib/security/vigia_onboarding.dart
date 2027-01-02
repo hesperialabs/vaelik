@@ -138,7 +138,22 @@ extension on _VaultOnboardingState {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          VigiaHeading(l.vigiaOnboardTitle),
+          if (!ref.watch(settingsProvider.select((s) => s.welcomed))) ...[
+            VigiaEntryProgress(
+              2,
+              back: pending
+                  ? null
+                  : () {
+                      selectProtection(_Protection.password);
+                      acknowledgeLinux(false);
+                      ref
+                          .read(settingsProvider.notifier)
+                          .update((s) => s.copyWith(entryChosen: false));
+                    },
+            ),
+            const SizedBox(height: OwSpace.s6),
+          ],
+          VigiaHeading(l.entryVault),
           const SizedBox(height: OwSpace.s4),
           Text(
             l.vigiaOnboardIntro,

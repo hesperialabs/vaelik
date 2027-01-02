@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'account/account_provider.dart';
 import 'announcer.dart';
 import 'core/connection.dart' show systemsNotTold;
 import 'core/library.dart';
@@ -320,6 +321,11 @@ class _HomeState extends ConsumerState<Home> {
 
   @override
   Widget build(BuildContext context) {
+    // Restore only on a desktop that opted in, once the vault permits Home.
+    if (Vigia.of(context) &&
+        ref.watch(settingsProvider.select((s) => s.accountSlot.isNotEmpty))) {
+      ref.watch(accountProvider);
+    }
     final welcomed = ref.watch(settingsProvider.select((s) => s.welcomed));
     // The window's shortcuts are made again with another profile.
     ref.watch(settingsProvider.select((s) => s.shortcutProfile));
@@ -338,6 +344,7 @@ class _HomeState extends ConsumerState<Home> {
                     child: const SafeArea(child: FirstRun()),
                   )
                 : FirstRun(
+                    onLocal: () => ref.read(tabsProvider.notifier).openLocal(),
                     onQuick: () {
                       WidgetsBinding.instance.addPostFrameCallback((_) {
                         if (mounted) {

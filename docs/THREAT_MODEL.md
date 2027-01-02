@@ -2,8 +2,23 @@
 
 - **Estado:** D0 de la [v0.4](plan/v0.4.md), sin auditoría externa. Sus tres decisiones están aceptadas (2026-11-10, [§11](#11-decisiones-que-salen-de-d0)). Escrito contra D3–D8 y corregido después en los hitos Q2, Q3, Q4 y Q7 de la [auditoría de la 0.4](plan/auditoria-0.4.md); conserva la 0.3.4 como base histórica, y C1 (etapa 4 del [camino a la Community](plan/community.md)) le añade el servidor y las cuentas.
 - **Fecha:** 2026-11-12; últimos cambios, 2027-01-02, después de la 0.5.0-beta.1, sin volver a revisar cada fila.
-- **Alcance:** el cliente de escritorio en macOS, Windows y Linux. Android e iOS comparten el núcleo y el vault; lo que cambia en ellos está en el [§8](#8-lo-que-llega-después) y en el [plan móvil](plan/movil.md), y falta probarlo en dispositivos. La sync, el servidor, las cuentas y la IA no existen todavía: el §8 dice lo que ya se sabe que traerán.
+- **Alcance:** el cliente de escritorio en macOS, Windows y Linux. Android e iOS comparten el núcleo y el vault; lo que cambia en ellos está en el [§8](#8-lo-que-llega-después) y en el [plan móvil](plan/movil.md), y falta probarlo en dispositivos. Desde la 0.5.0-beta.1.2, la cuenta opcional de escritorio usa Supabase Auth. La sync, su API y la IA siguen en el §8 como trabajo futuro.
 - **Base:** [ARCHITECTURE §11](ARCHITECTURE.md#11-seguridad-y-cadena-de-suministro), [ADR-003](adr/ADR-003-ssh-russh-y-firmantes.md) (SSH), [ADR-004](adr/ADR-004-vault-y-jerarquia-de-claves.md) (vault y claves) y [ADR-005](adr/ADR-005-sync-por-registros-de-dispositivo.md) (sync).
+
+## Cuenta opcional de escritorio
+
+El servicio de identidad de Vaelik en Supabase conoce el correo de quien se
+registra, sus solicitudes de acceso y los metadatos de red. Su compromiso
+afectaría a las sesiones de cuenta. El cliente local puede utilizarse sin
+acceder a ese servicio. El alta y el restablecimiento usan PKCE y un retorno
+efímero a la interfaz de bucle local del mismo equipo. La contraseña maestra,
+el kit, los hosts y las claves SSH quedan fuera del intercambio.
+
+Un proceso con acceso a la sesión del sistema podría utilizar el token de
+renovación guardado voluntariamente. Quien ya tenga un token de acceso
+podría conservarlo hasta su vencimiento. Desconectarse sin red no revoca
+credenciales en el servidor. La futura API de Sync requerirá sus propios
+controles de revocación y admisión de equipos. [Contrato de la cuenta](../supabase/README.md).
 
 ## Estado de implementación D4–D8 (2026-11-12)
 
@@ -77,7 +92,7 @@ No hay fallback silencioso de biometría a un llavero sin autenticación adicion
 - los saltos intermedios, la red y los proxies;
 - los archivos que se importan, lo que se pega y los enlaces;
 - los programas que la app busca en el `PATH` o ejecuta por ti (`mosh-client`, el ProxyCommand, tu shell de inicio, `xdg-open`, `secret-tool` al importar de Termius): son los tuyos, pero los encuentra el sistema;
-- cuando existan, el almacenamiento de la sync y el servidor de Vaelik.
+- el servicio de identidad, si se usa la cuenta, y en el futuro el almacenamiento de Sync y su servidor.
 
 ## 3. Atacantes y escenarios
 

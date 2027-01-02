@@ -9,6 +9,7 @@ import '../core/library.dart';
 import '../core/platform.dart';
 import '../core/providers.dart';
 import '../core/settings.dart';
+import '../core/suspend.dart';
 import '../core/vault_changes.dart';
 import '../core/vault_state.dart';
 import '../home.dart';
@@ -115,6 +116,7 @@ class _VaultBoundaryState extends ConsumerState<VaultBoundary> {
   /// The system locked its screen, or goes to sleep.
   Future<void> _suspend() async {
     _leaveFocus();
+    ref.read(suspendProvider.notifier).signal();
     setState(() => nativeCovered = true);
     try {
       final app = ref.read(vaelikProvider);

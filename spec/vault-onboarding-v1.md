@@ -7,6 +7,15 @@ QR/PDF and setup controls are available. Cancelling setup stays on onboarding.
 The debug-only opt-out and alternate-home constructors exist for isolated
 legacy fixtures; release builds reject the opt-out.
 
+## Optional desktop welcome
+
+On a new desktop profile, a local-first welcome precedes protection. The
+optional [Vaelik account](../supabase/README.md) is independent of this gate.
+The settings marker `entry_chosen` permits resuming protection or returning
+to the welcome. It never permits reading vault data. The native onboarding
+decision remains authoritative. Once the guide finishes, `welcomed` replaces
+that marker. A returning profile keeps its existing protection decision.
+
 ## Continue without encryption
 
 An explicit choice records a one-byte opt-in in the plaintext database before

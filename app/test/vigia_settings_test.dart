@@ -41,7 +41,29 @@ void main() {
         Vigia.accountOf(tester.element(find.byType(SettingsPage))),
         isNull,
       );
-      expect(vigiaKey('settings.account'), findsNothing);
+      const enabled = bool.fromEnvironment(
+        'VAELIK_ACCOUNT',
+        defaultValue: true,
+      );
+      expect(
+        vigiaKey('settings.account'),
+        enabled ? findsOneWidget : findsNothing,
+      );
+      if (enabled) {
+        final account = vigiaKey('settings.account');
+        await tester.ensureVisible(account);
+        await tester.pumpAndSettle();
+        await tester.tap(account);
+        await tester.pumpAndSettle();
+        expect(vigiaKey('account.email'), findsOneWidget);
+        expect(vigiaKey('account.password'), findsOneWidget);
+        expect(vigiaKey('account.submit').hitTestable(), findsOneWidget);
+        await tester.tap(vigiaKey('account.close'));
+        await tester.pumpAndSettle();
+        expect(vigiaKey('account.dialog'), findsNothing);
+        expect(ref.read(settingsProvider).accountSlot, isEmpty);
+        expect(find.byType(SettingsPage), findsOneWidget);
+      }
       for (final section in SettingsSection.values) {
         final menu = vigiaKey('vigia.sections');
         if (tester.any(menu)) {
@@ -91,7 +113,14 @@ void main() {
       await open('about.news');
       expect(inTopDialog(find.text(build)), findsOneWidget);
       expect(inTopDialog(find.byType(VaelikSignature)), findsOneWidget);
-      expect(find.text(l.vigiaNewsTitle), findsOneWidget);
+      expect(
+        find.text(l.accountNewsTitle),
+        enabled ? findsOneWidget : findsNothing,
+      );
+      expect(
+        find.text(l.vigiaNewsTitle),
+        enabled ? findsNothing : findsOneWidget,
+      );
       expect(find.text(l.newsNameTitle), findsNothing);
       expect(
         find.descendant(
@@ -103,6 +132,7 @@ void main() {
       expect(vigiaKey('news.all'), findsOneWidget);
       if (capture) await captureVigia(tester, 'novedades');
       await open('news.all');
+      expect(find.text(l.vigiaNewsTitle), findsOneWidget);
       expect(find.text(l.newsNameTitle), findsOneWidget);
       expect(vigiaKey('news.all'), findsNothing);
       await open('news.start');

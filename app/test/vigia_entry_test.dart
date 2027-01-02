@@ -38,6 +38,16 @@ class _Fresh extends VigiaCore {
     );
   }
   final bool linux;
+  // Locking is independent of accepting or declining initial protection.
+  @override
+  Future<void> lockVault() async {
+    if (onboardingRequired) {
+      securityEvents.add(security);
+      return;
+    }
+    await super.lockVault();
+  }
+
   int scans = 0;
   int plain = 0;
   int device = 0;
@@ -97,6 +107,13 @@ void main() {
           welcomed: false,
         );
         expect(find.byType(VaultOnboarding), findsOneWidget);
+        expect(vigiaKey('entry.local'), findsOneWidget);
+        if (scale == 1) await captureVigia(tester, 'bienvenida');
+        await press(tester, vigiaKey('entry.local'));
+        expect(ref.read(settingsProvider).entryChosen, isTrue);
+        await press(tester, vigiaKey('entry.back'));
+        expect(ref.read(settingsProvider).entryChosen, isFalse);
+        await press(tester, vigiaKey('entry.local'));
         if (scale == 1) await captureVigia(tester, 'proteger');
         await press(tester, vigiaKey('vault.onboarding.setup'));
         expect(vigiaKey('vault.setup.next'), findsOneWidget);
@@ -127,7 +144,14 @@ void main() {
         final forward = tester.getBottomRight(next);
         final leave = tester.getTopRight(skip);
         expect(core.scans, 0);
-        if (scale == 1) await captureVigia(tester, 'primer-inicio');
+        if (scale == 1) {
+          expect(vigiaKey('firstRun.restore').hitTestable(), findsOneWidget);
+          expect(
+            tester.getBottomRight(vigiaKey('firstRun.restore')).dy,
+            lessThan(tester.getTopLeft(next).dy),
+          );
+          await captureVigia(tester, 'primer-inicio');
+        }
         await press(tester, vigiaKey('vigia.guide.next'));
         expect(tester.getBottomRight(next), forward);
         expect(tester.getTopRight(skip), leave);
@@ -144,6 +168,130 @@ void main() {
         expect(ref.read(settingsProvider).welcomed, isTrue);
         expect(ref.read(tabsProvider).tabs, isEmpty);
         if (scale == 1) await captureVigia(tester, 'inicio-vacio');
+        await finishVigia(tester, ref);
+      },
+    );
+
+    testWidgets(
+      'account entry, validation and cancel at $size × $scale / $language',
+      (tester) async {
+        final core = _Fresh();
+        final ref = await vigiaDesktop(
+          tester,
+          data: core,
+          size: size,
+          scale: scale,
+          language: language,
+          welcomed: false,
+        );
+        final l = tester.element(vigiaKey('entry.local')).l10n;
+        final register = vigiaKey('entry.register');
+        if (!const bool.fromEnvironment('VAELIK_ACCOUNT', defaultValue: true)) {
+          expect(register, findsNothing);
+          expect(vigiaKey('entry.login'), findsNothing);
+          await press(tester, vigiaKey('entry.local'));
+          expect(vigiaKey('vault.onboarding.setup'), findsOneWidget);
+          await finishVigia(tester, ref);
+          return;
+        }
+        final email = vigiaKey('account.email');
+        final password = vigiaKey('account.password');
+        final submit = vigiaKey('account.submit');
+        Future<void> type(Finder field, String text) async {
+          await tester.ensureVisible(field);
+          await tester.pumpAndSettle();
+          await tester.enterText(field, text);
+          await tester.pumpAndSettle();
+        }
+
+        await press(tester, register);
+        const publicMail = bool.fromEnvironment('VAELIK_ACCOUNT_PUBLIC_MAIL');
+        expect(
+          find.text(l.accountBeta),
+          publicMail ? findsNothing : findsWidgets,
+        );
+        expect(
+          tester.widget<CheckboxListTile>(vigiaKey('account.remember')).value,
+          isFalse,
+        );
+        expect(
+          tester
+              .widget<EditableText>(find.byType(EditableText).at(1))
+              .obscureText,
+          isTrue,
+        );
+        await captureVigia(tester, 'cuenta-crear-${size.width.toInt()}');
+        await press(tester, submit);
+        expect(find.text(l.accountInvalidEmail), findsOneWidget);
+        expect(find.text(l.accountRequiredPassword), findsNWidgets(2));
+        expect(
+          tester
+              .widget<EditableText>(find.byType(EditableText).first)
+              .focusNode
+              .hasFocus,
+          isTrue,
+        );
+        await type(email, 'demo@example.test');
+        await type(password, 'test');
+        await type(vigiaKey('account.repeat'), 'different');
+        await press(tester, submit);
+        expect(find.text(l.accountPasswordError), findsOneWidget);
+        expect(find.text(l.accountMismatch), findsOneWidget);
+        expect(
+          tester
+              .widget<EditableText>(find.byType(EditableText).at(1))
+              .focusNode
+              .hasFocus,
+          isTrue,
+        );
+        await press(tester, vigiaKey('account.reveal'));
+        expect(
+          tester
+              .widget<EditableText>(find.byType(EditableText).at(1))
+              .obscureText,
+          isFalse,
+        );
+        await press(tester, vigiaKey('account.back'));
+        expect(vigiaKey('account.repeat'), findsNothing);
+        expect(
+          tester
+              .widget<EditableText>(find.byType(EditableText).at(1))
+              .controller
+              .text,
+          isEmpty,
+        );
+        await type(email, 'demo@example.test');
+        await press(tester, vigiaKey('account.forgot'));
+        expect(password, findsNothing);
+        expect(
+          tester
+              .widget<EditableText>(find.byType(EditableText))
+              .controller
+              .text,
+          'demo@example.test',
+        );
+        if (scale == 1) await captureVigia(tester, 'cuenta-recuperar');
+        await press(tester, vigiaKey('account.back'));
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+        expect(vigiaKey('account.dialog'), findsNothing);
+        expect(ref.read(settingsProvider).entryChosen, isFalse);
+        await press(tester, vigiaKey('entry.login'));
+        if (scale == 1) await captureVigia(tester, 'cuenta-acceso');
+        await type(password, 'visible on request only');
+        await press(tester, vigiaKey('account.reveal'));
+        await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+          'vaelik/security',
+          const StandardMethodCodec().encodeMethodCall(
+            const MethodCall('suspend'),
+          ),
+          (_) {},
+        );
+        await tester.pumpAndSettle();
+        expect(vigiaKey('account.dialog'), findsNothing);
+        expect(vigiaKey('entry.local'), findsOneWidget);
+        expect(ref.read(settingsProvider).accountSlot, isEmpty);
+        expect(core.scans + core.device + core.plain, 0);
         await finishVigia(tester, ref);
       },
     );
@@ -386,6 +534,7 @@ void main() {
         scale: scale,
         size: const Size(760, 480),
       );
+      await press(tester, vigiaKey('entry.local'));
       await press(tester, vigiaKey('vigia.protection.plaintext'));
       await press(tester, vigiaKey('vault.onboarding.plaintext'));
       await press(tester, vigiaKey('vigia.confirmPlain'));

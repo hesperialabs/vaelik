@@ -60,6 +60,22 @@ Set<String> _of(Set<String> editions) => {
 };
 
 void main() {
+  test('a desktop-only edition never covers a phone with old news', () {
+    Device.debugMobile = true;
+    addTearDown(() => Device.debugMobile = null);
+    expect(newsVersion, '0.5.0-beta.1');
+    for (final edition in newsEditions.skipWhile((e) => e != newsVersion)) {
+      expect(
+        shouldShowNews(Settings(welcomed: true, seenNews: edition)),
+        isFalse,
+      );
+    }
+    expect(
+      shouldShowNews(const Settings(welcomed: true, seenNews: '0.4.0-beta.10')),
+      isTrue,
+    );
+  });
+
   setUpAll(initPhone);
 
   testWidgets(
@@ -127,7 +143,8 @@ void main() {
   });
 
   test('every entry is of a known edition, the newest first', () {
-    expect(newsEditions.last, newsVersion);
+    expect(newsEditions, contains(newsVersion));
+    expect(newsItems(_l).firstWhere((item) => item.here).edition, newsVersion);
     expect(newsEditions.toSet(), hasLength(newsEditions.length));
     final order = [
       for (final item in newsItems(_l)) newsEditions.indexOf(item.edition),

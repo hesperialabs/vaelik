@@ -33,7 +33,7 @@ void main() {
   runApp(const Vigia(accountPreview: accountPreview, child: _Review()));
 }
 
-const _settings = Settings(
+final _settings = Settings(
   language: Language.es,
   theme: ThemeChoice.dark,
   seenNews: newsVersion,

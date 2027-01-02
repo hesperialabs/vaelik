@@ -146,6 +146,8 @@ class Settings {
     this.scrollback = 10000,
     this.language = Language.system,
     this.welcomed = false,
+    this.entryChosen = false,
+    this.accountSlot = '',
     this.seenNews = '',
     this.textScale = 1,
     this.lineHeight = 1.2,
@@ -204,6 +206,13 @@ class Settings {
 
   /// The first-run guide was done or skipped.
   final bool welcomed;
+
+  /// A desktop user has chosen how to start, but may still need to
+  /// protect the vault. An existing profile never repeats that choice.
+  final bool entryChosen;
+
+  /// An opaque, non-secret lookup id. Neither an email nor a token.
+  final String accountSlot;
 
   /// The version whose «what's new» was shown (`newsVersion`).
   final String seenNews;
@@ -332,6 +341,8 @@ class Settings {
     int? scrollback,
     Language? language,
     bool? welcomed,
+    bool? entryChosen,
+    String? accountSlot,
     String? seenNews,
     double? textScale,
     double? lineHeight,
@@ -374,6 +385,8 @@ class Settings {
     scrollback: scrollback ?? this.scrollback,
     language: language ?? this.language,
     welcomed: welcomed ?? this.welcomed,
+    entryChosen: entryChosen ?? this.entryChosen,
+    accountSlot: accountSlot ?? this.accountSlot,
     seenNews: seenNews ?? this.seenNews,
     textScale: textScale ?? this.textScale,
     lineHeight: lineHeight ?? this.lineHeight,
@@ -440,6 +453,8 @@ class Settings {
     'scrollback': scrollback,
     'language': language.name,
     'welcomed': welcomed,
+    if (entryChosen && !welcomed) 'entry_chosen': true,
+    if (accountSlot.isNotEmpty) 'account_slot': accountSlot,
     if (seenNews.isNotEmpty) 'seen_news': seenNews,
     'text_scale': textScale,
     'line_height': lineHeight,
@@ -519,6 +534,12 @@ class Settings {
           : d.scrollback,
       language: pick(Language.values, 'language', d.language),
       welcomed: flag('welcomed', d.welcomed),
+      entryChosen: flag('entry_chosen', false),
+      accountSlot: switch (json['account_slot']) {
+        final String slot when RegExp(r'^[a-zA-Z0-9_-]{32}$').hasMatch(slot) =>
+          slot,
+        _ => '',
+      },
       seenNews: text('seen_news', d.seenNews),
       textScale: number('text_scale', 0.8, 2, d.textScale),
       lineHeight: number('line_height', 1, 2, d.lineHeight),

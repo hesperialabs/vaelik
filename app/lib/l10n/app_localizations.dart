@@ -14694,6 +14694,396 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'El host ha cambiado. Vuelve a abrir la ficha para revisar el destino.'**
   String get vigiaHostChanged;
+
+  /// No description provided for @entryWelcome.
+  ///
+  /// In es, this message translates to:
+  /// **'Bienvenido a Vaelik'**
+  String get entryWelcome;
+
+  /// No description provided for @entryPitch.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu terminal, tus servidores y tus archivos en un solo espacio.'**
+  String get entryPitch;
+
+  /// No description provided for @entryLocal.
+  ///
+  /// In es, this message translates to:
+  /// **'Continuar en local'**
+  String get entryLocal;
+
+  /// No description provided for @entryLocalInfo.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas las herramientas de escritorio están disponibles sin cuenta. Puedes iniciar sesión más adelante en Ajustes.'**
+  String get entryLocalInfo;
+
+  /// No description provided for @entryChoice.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta opcional'**
+  String get entryChoice;
+
+  /// No description provided for @entryWelcomeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'1 de 3 · Bienvenida'**
+  String get entryWelcomeLabel;
+
+  /// No description provided for @entryVaultLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'2 de 3 · Protección'**
+  String get entryVaultLabel;
+
+  /// No description provided for @entryFinishLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'3 de 3 · Primeros pasos'**
+  String get entryFinishLabel;
+
+  /// No description provided for @entryVault.
+  ///
+  /// In es, this message translates to:
+  /// **'Protege tu vault'**
+  String get entryVault;
+
+  /// No description provided for @entryStart.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Por dónde empezamos?'**
+  String get entryStart;
+
+  /// No description provided for @entryNewHost.
+  ///
+  /// In es, this message translates to:
+  /// **'Guarda los datos de un servidor sin conectarte todavía.'**
+  String get entryNewHost;
+
+  /// No description provided for @entryLocalShell.
+  ///
+  /// In es, this message translates to:
+  /// **'Abre la shell de este equipo.'**
+  String get entryLocalShell;
+
+  /// No description provided for @entryUseAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Continuar con mi cuenta'**
+  String get entryUseAccount;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta de Vaelik'**
+  String get accountTitle;
+
+  /// No description provided for @accountCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear cuenta'**
+  String get accountCreate;
+
+  /// No description provided for @accountLogin.
+  ///
+  /// In es, this message translates to:
+  /// **'Iniciar sesión'**
+  String get accountLogin;
+
+  /// No description provided for @accountLogout.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar sesión en este equipo'**
+  String get accountLogout;
+
+  /// No description provided for @accountEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo electrónico'**
+  String get accountEmail;
+
+  /// No description provided for @accountPassword.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraseña de la cuenta'**
+  String get accountPassword;
+
+  /// No description provided for @accountNewPassword.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva contraseña de la cuenta'**
+  String get accountNewPassword;
+
+  /// No description provided for @accountRepeat.
+  ///
+  /// In es, this message translates to:
+  /// **'Repite la contraseña'**
+  String get accountRepeat;
+
+  /// No description provided for @accountRemember.
+  ///
+  /// In es, this message translates to:
+  /// **'Recordarme en este equipo'**
+  String get accountRemember;
+
+  /// No description provided for @accountRememberInfo.
+  ///
+  /// In es, this message translates to:
+  /// **'El llavero del sistema guardará la sesión.'**
+  String get accountRememberInfo;
+
+  /// No description provided for @accountMin.
+  ///
+  /// In es, this message translates to:
+  /// **'Usa al menos 12 caracteres y una contraseña distinta de la del vault.'**
+  String get accountMin;
+
+  /// No description provided for @accountPrivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu vault sigue en este equipo. La cuenta no desbloquea tus claves ni activa Sync.'**
+  String get accountPrivate;
+
+  /// No description provided for @accountBeta.
+  ///
+  /// In es, this message translates to:
+  /// **'Acceso previo · Correos solo para miembros de Hesperia Labs.'**
+  String get accountBeta;
+
+  /// No description provided for @accountAuthNotice.
+  ///
+  /// In es, this message translates to:
+  /// **'Supabase Auth gestiona tu correo y el acceso. Tus hosts y claves SSH se quedan en este equipo.'**
+  String get accountAuthNotice;
+
+  /// No description provided for @accountLoginHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Entra con el correo y la contraseña de tu cuenta de Vaelik.'**
+  String get accountLoginHint;
+
+  /// No description provided for @accountRegisterHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Verifica tu correo en este equipo para crear tu cuenta de Vaelik.'**
+  String get accountRegisterHint;
+
+  /// No description provided for @accountForget.
+  ///
+  /// In es, this message translates to:
+  /// **'He olvidado la contraseña'**
+  String get accountForget;
+
+  /// No description provided for @accountRecover.
+  ///
+  /// In es, this message translates to:
+  /// **'Recupera tu cuenta'**
+  String get accountRecover;
+
+  /// No description provided for @accountSendRecovery.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar enlace de recuperación'**
+  String get accountSendRecovery;
+
+  /// No description provided for @accountRecoveryHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambia la contraseña de tu cuenta por correo. Para recuperar el vault necesitas su kit.'**
+  String get accountRecoveryHint;
+
+  /// No description provided for @accountMailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa tu correo'**
+  String get accountMailTitle;
+
+  /// No description provided for @accountMailHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Si corresponde, recibirás un enlace en {email}. Ábrelo en este equipo antes de 15 minutos y deja Vaelik abierto.'**
+  String accountMailHint(String email);
+
+  /// No description provided for @accountSentAgain.
+  ///
+  /// In es, this message translates to:
+  /// **'Reenviar enlace'**
+  String get accountSentAgain;
+
+  /// No description provided for @accountResendTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Reenviar en {seconds} s'**
+  String accountResendTime(String seconds);
+
+  /// No description provided for @accountOtherEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar otro correo'**
+  String get accountOtherEmail;
+
+  /// No description provided for @accountAlreadyConfirmed.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya he confirmado el correo'**
+  String get accountAlreadyConfirmed;
+
+  /// No description provided for @accountChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambia tu contraseña'**
+  String get accountChange;
+
+  /// No description provided for @accountSavePassword.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar nueva contraseña'**
+  String get accountSavePassword;
+
+  /// No description provided for @accountChanged.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraseña actualizada'**
+  String get accountChanged;
+
+  /// No description provided for @accountChangedHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicia sesión con la nueva contraseña de tu cuenta. La del vault sigue igual.'**
+  String get accountChangedHint;
+
+  /// No description provided for @accountSigned.
+  ///
+  /// In es, this message translates to:
+  /// **'Sesión iniciada'**
+  String get accountSigned;
+
+  /// No description provided for @accountSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'La sesión se guarda en el llavero del sistema.'**
+  String get accountSaved;
+
+  /// No description provided for @accountTemporary.
+  ///
+  /// In es, this message translates to:
+  /// **'La sesión terminará cuando salgas de Vaelik.'**
+  String get accountTemporary;
+
+  /// No description provided for @accountForgetLocal.
+  ///
+  /// In es, this message translates to:
+  /// **'Olvidar la sesión guardada'**
+  String get accountForgetLocal;
+
+  /// No description provided for @accountRestoring.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurando la sesión…'**
+  String get accountRestoring;
+
+  /// No description provided for @accountWorking.
+  ///
+  /// In es, this message translates to:
+  /// **'Un momento…'**
+  String get accountWorking;
+
+  /// No description provided for @accountUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'La cuenta no está disponible ahora. Puedes seguir trabajando en local.'**
+  String get accountUnavailable;
+
+  /// No description provided for @accountOffline.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ha podido contactar con Vaelik. Comprueba la conexión y vuelve a intentarlo.'**
+  String get accountOffline;
+
+  /// No description provided for @accountStorage.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ha podido actualizar el llavero del sistema. Comprueba sus permisos. La sesión puede no haberse guardado o eliminado.'**
+  String get accountStorage;
+
+  /// No description provided for @accountLocalSignOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Has cerrado la sesión local. No se ha podido confirmar el cierre en el servidor.'**
+  String get accountLocalSignOut;
+
+  /// No description provided for @accountBadCredentials.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprueba el correo y la contraseña de la cuenta.'**
+  String get accountBadCredentials;
+
+  /// No description provided for @accountUnconfirmed.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirma el correo para iniciar sesión.'**
+  String get accountUnconfirmed;
+
+  /// No description provided for @accountPasswordError.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige una contraseña nueva de al menos 12 caracteres.'**
+  String get accountPasswordError;
+
+  /// No description provided for @accountMismatch.
+  ///
+  /// In es, this message translates to:
+  /// **'Las contraseñas no coinciden.'**
+  String get accountMismatch;
+
+  /// No description provided for @accountInvalidEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe una dirección de correo válida.'**
+  String get accountInvalidEmail;
+
+  /// No description provided for @accountRequiredPassword.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe la contraseña de tu cuenta.'**
+  String get accountRequiredPassword;
+
+  /// No description provided for @accountLimit.
+  ///
+  /// In es, this message translates to:
+  /// **'Has alcanzado el límite de intentos. Espera un rato antes de volver a intentarlo.'**
+  String get accountLimit;
+
+  /// No description provided for @accountInvalidLink.
+  ///
+  /// In es, this message translates to:
+  /// **'El enlace ha caducado o ya se ha usado. Solicita otro y ábrelo en este equipo.'**
+  String get accountInvalidLink;
+
+  /// No description provided for @accountBrowser.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ha podido abrir el canal local de confirmación. Vuelve a intentarlo o continúa en local.'**
+  String get accountBrowser;
+
+  /// No description provided for @accountExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu sesión ha caducado. Vuelve a iniciar sesión.'**
+  String get accountExpired;
+
+  /// No description provided for @accountNewsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Una cuenta opcional'**
+  String get accountNewsTitle;
+
+  /// No description provided for @accountNewsBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde Ajustes puedes iniciar sesión o crear una cuenta de acceso previo. Las claves y los hosts se quedan en tu equipo. El primer inicio te guía para proteger el vault y elegir cómo empezar.'**
+  String get accountNewsBody;
 }
 
 class _AppLocalizationsDelegate

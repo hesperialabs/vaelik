@@ -30,10 +30,15 @@ class _VigiaSettings extends ConsumerWidget {
       SettingsSection.security => (Glyph.shieldCheck, l.vaultSecurity),
     };
     final account = Vigia.accountOf(context);
+    final showAccount = account != null || accountsEnabled;
+    final accountLabel = account == null
+        ? l.accountTitle
+        : l.vigiaAccountPreview;
     Future<void> accountDialog() async {
-      if (account != null) {
-        await showDialog<void>(context: context, builder: account);
-      }
+      await showDialog<Object?>(
+        context: context,
+        builder: account ?? (_) => const ClosesOnLock(child: AccountDialog()),
+      );
     }
 
     Future<void> about() async {
@@ -175,10 +180,10 @@ class _VigiaSettings extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(width: OwSpace.s4),
-                      if (account != null)
+                      if (showAccount)
                         VigiaAction(
-                          Glyph.cloud,
-                          l.vigiaAccountPreview,
+                          Glyph.userRound,
+                          accountLabel,
                           key: const ValueKey('settings.account'),
                           onPressed: accountDialog,
                         ),
@@ -230,10 +235,10 @@ class _VigiaSettings extends ConsumerWidget {
                                       color: c.border,
                                       height: OwSpace.s12,
                                     ),
-                                    if (account != null)
+                                    if (showAccount)
                                       link(
-                                        Glyph.cloud,
-                                        l.vigiaAccountPreview,
+                                        Glyph.userRound,
+                                        accountLabel,
                                         accountDialog,
                                         id: 'settings.account',
                                       ),

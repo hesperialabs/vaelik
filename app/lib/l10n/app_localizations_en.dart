@@ -9610,4 +9610,224 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get vigiaHostChanged =>
       'The host changed. Reopen the details to review the destination.';
+
+  @override
+  String get entryWelcome => 'Welcome to Vaelik';
+
+  @override
+  String get entryPitch => 'Your terminal, servers and files in one workspace.';
+
+  @override
+  String get entryLocal => 'Continue locally';
+
+  @override
+  String get entryLocalInfo =>
+      'All desktop tools are available without an account. You can sign in later in Settings.';
+
+  @override
+  String get entryChoice => 'Optional account';
+
+  @override
+  String get entryWelcomeLabel => '1 of 3 · Welcome';
+
+  @override
+  String get entryVaultLabel => '2 of 3 · Protection';
+
+  @override
+  String get entryFinishLabel => '3 of 3 · First steps';
+
+  @override
+  String get entryVault => 'Protect your vault';
+
+  @override
+  String get entryStart => 'Where would you like to start?';
+
+  @override
+  String get entryNewHost => 'Save a server without connecting just yet.';
+
+  @override
+  String get entryLocalShell => 'Open the shell on this computer.';
+
+  @override
+  String get entryUseAccount => 'Continue with my account';
+
+  @override
+  String get accountTitle => 'Vaelik account';
+
+  @override
+  String get accountCreate => 'Create account';
+
+  @override
+  String get accountLogin => 'Sign in';
+
+  @override
+  String get accountLogout => 'Sign out on this computer';
+
+  @override
+  String get accountEmail => 'Email address';
+
+  @override
+  String get accountPassword => 'Account password';
+
+  @override
+  String get accountNewPassword => 'New account password';
+
+  @override
+  String get accountRepeat => 'Confirm password';
+
+  @override
+  String get accountRemember => 'Remember me on this computer';
+
+  @override
+  String get accountRememberInfo =>
+      'Your system credential store will remember the session.';
+
+  @override
+  String get accountMin =>
+      'Use at least 12 characters and a different password from your vault.';
+
+  @override
+  String get accountPrivate =>
+      'Your vault stays on this computer. Your account cannot unlock your keys or enable Sync.';
+
+  @override
+  String get accountBeta =>
+      'Early access · Emails are limited to Hesperia Labs members.';
+
+  @override
+  String get accountAuthNotice =>
+      'Supabase Auth handles your email and sign-in. Your hosts and SSH keys stay on this computer.';
+
+  @override
+  String get accountLoginHint =>
+      'Enter your Vaelik account email and password.';
+
+  @override
+  String get accountRegisterHint =>
+      'Verify your email on this computer to create your Vaelik account.';
+
+  @override
+  String get accountForget => 'Forgot password?';
+
+  @override
+  String get accountRecover => 'Recover your account';
+
+  @override
+  String get accountSendRecovery => 'Send recovery link';
+
+  @override
+  String get accountRecoveryHint =>
+      'Reset your account password by email. You need the recovery kit to recover your vault.';
+
+  @override
+  String get accountMailTitle => 'Check your email';
+
+  @override
+  String accountMailHint(String email) {
+    return 'If eligible, you’ll receive a link at $email. Open it on this computer within 15 minutes and keep Vaelik open.';
+  }
+
+  @override
+  String get accountSentAgain => 'Resend link';
+
+  @override
+  String accountResendTime(String seconds) {
+    return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String get accountOtherEmail => 'Use another email';
+
+  @override
+  String get accountAlreadyConfirmed => 'I’ve confirmed my email';
+
+  @override
+  String get accountChange => 'Change your password';
+
+  @override
+  String get accountSavePassword => 'Save new password';
+
+  @override
+  String get accountChanged => 'Password updated';
+
+  @override
+  String get accountChangedHint =>
+      'Sign in with your new account password. Your vault password is unchanged.';
+
+  @override
+  String get accountSigned => 'Signed in';
+
+  @override
+  String get accountSaved =>
+      'This session is saved in your system credential store.';
+
+  @override
+  String get accountTemporary => 'This session ends when you quit Vaelik.';
+
+  @override
+  String get accountForgetLocal => 'Forget saved session';
+
+  @override
+  String get accountRestoring => 'Restoring your session…';
+
+  @override
+  String get accountWorking => 'Working…';
+
+  @override
+  String get accountUnavailable =>
+      'Accounts are currently unavailable. You can keep working locally.';
+
+  @override
+  String get accountOffline =>
+      'Couldn’t reach Vaelik. Check your connection and try again.';
+
+  @override
+  String get accountStorage =>
+      'Couldn’t update the system credential store. Check its permissions. The session may not have been saved or removed.';
+
+  @override
+  String get accountLocalSignOut =>
+      'Signed out locally. The server could not confirm sign-out.';
+
+  @override
+  String get accountBadCredentials =>
+      'Check the email address and account password.';
+
+  @override
+  String get accountUnconfirmed => 'Confirm your email address to sign in.';
+
+  @override
+  String get accountPasswordError =>
+      'Choose a new password of at least 12 characters.';
+
+  @override
+  String get accountMismatch => 'The passwords don’t match.';
+
+  @override
+  String get accountInvalidEmail => 'Enter a valid email address.';
+
+  @override
+  String get accountRequiredPassword => 'Enter your account password.';
+
+  @override
+  String get accountLimit =>
+      'Too many requests. Wait a while before trying again.';
+
+  @override
+  String get accountInvalidLink =>
+      'This link expired or was already used. Request another and open it on this computer.';
+
+  @override
+  String get accountBrowser =>
+      'Couldn’t open the local confirmation channel. Try again or continue locally.';
+
+  @override
+  String get accountExpired => 'Your session expired. Sign in again.';
+
+  @override
+  String get accountNewsTitle => 'An optional account';
+
+  @override
+  String get accountNewsBody =>
+      'Sign in or create an early access account in Settings. Keys and hosts stay on your computer. On first launch, a guide helps you protect your vault and choose how to get started.';
 }

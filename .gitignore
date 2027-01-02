@@ -54,3 +54,9 @@ authorized_keys
 # FVM Version Cache
 .fvm/
 __pycache__/
+
+# Local project references and generated review material.
+/supabase/.temp/
+/supabase/.branches/
+/supabase/.env*
+/output/

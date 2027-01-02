@@ -4,6 +4,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../account/account_dialog.dart';
+import '../account/account_provider.dart' show accountsEnabled;
+import '../security/lock_routes.dart' show ClosesOnLock;
 import '../core/errors.dart';
 import '../core/library.dart';
 import '../core/platform.dart';

@@ -3,7 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'chrome.dart';
+import '../l10n/l10n.dart';
 import '../ui/tokens.dart';
+import '../ui/vigia_controls.dart';
 import '../ui/vaelik_signature.dart';
 import '../ui/vigia_art.dart';
 
@@ -165,6 +167,64 @@ class _Cover extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+/// The same three landmarks from the first screen to a ready workspace.
+class VigiaEntryProgress extends StatelessWidget {
+  const VigiaEntryProgress(this.step, {super.key, this.back})
+    : assert(step >= 1 && step <= 3);
+  final int step;
+  final VoidCallback? back;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final c = context.ow.colors;
+    return Row(
+      children: [
+        if (back != null) ...[
+          VigiaAction(
+            Glyph.arrowLeft,
+            l.back,
+            key: const ValueKey('entry.back'),
+            onPressed: back,
+            outlined: true,
+          ),
+          const SizedBox(width: OwSpace.s6),
+        ],
+        Expanded(
+          child: Semantics(
+            liveRegion: true,
+            child: Text(
+              switch (step) {
+                1 => l.entryWelcomeLabel,
+                2 => l.entryVaultLabel,
+                _ => l.entryFinishLabel,
+              },
+              style: TextStyle(
+                color: c.accentText,
+                fontSize: OwText.body,
+                fontWeight: OwWeight.medium,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: OwSpace.s4),
+        for (var i = 0; i < 3; i++)
+          Padding(
+            padding: const EdgeInsets.only(left: OwSpace.s2),
+            child: Container(
+              width: OwSpace.s10,
+              height: OwSpace.s2,
+              decoration: BoxDecoration(
+                color: i < step ? c.accent : c.outline,
+                borderRadius: BorderRadius.circular(OwSpace.s2),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

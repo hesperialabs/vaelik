@@ -6762,5 +6762,84 @@
     }
   },
   "vigiaSystemEnable": "Activar lectura",
-  "vigiaHostChanged": "El host ha cambiado. Vuelve a abrir la ficha para revisar el destino."
+  "vigiaHostChanged": "El host ha cambiado. Vuelve a abrir la ficha para revisar el destino.",
+  "entryWelcome": "Bienvenido a Vaelik",
+  "entryPitch": "Tu terminal, tus servidores y tus archivos en un solo espacio.",
+  "entryLocal": "Continuar en local",
+  "entryLocalInfo": "Todas las herramientas de escritorio están disponibles sin cuenta. Puedes iniciar sesión más adelante en Ajustes.",
+  "entryChoice": "Cuenta opcional",
+  "entryWelcomeLabel": "1 de 3 · Bienvenida",
+  "entryVaultLabel": "2 de 3 · Protección",
+  "entryFinishLabel": "3 de 3 · Primeros pasos",
+  "entryVault": "Protege tu vault",
+  "entryStart": "¿Por dónde empezamos?",
+  "entryNewHost": "Guarda los datos de un servidor sin conectarte todavía.",
+  "entryLocalShell": "Abre la shell de este equipo.",
+  "entryUseAccount": "Continuar con mi cuenta",
+  "accountTitle": "Cuenta de Vaelik",
+  "accountCreate": "Crear cuenta",
+  "accountLogin": "Iniciar sesión",
+  "accountLogout": "Cerrar sesión en este equipo",
+  "accountEmail": "Correo electrónico",
+  "accountPassword": "Contraseña de la cuenta",
+  "accountNewPassword": "Nueva contraseña de la cuenta",
+  "accountRepeat": "Repite la contraseña",
+  "accountRemember": "Recordarme en este equipo",
+  "accountRememberInfo": "El llavero del sistema guardará la sesión.",
+  "accountMin": "Usa al menos 12 caracteres y una contraseña distinta de la del vault.",
+  "accountPrivate": "Tu vault sigue en este equipo. La cuenta no desbloquea tus claves ni activa Sync.",
+  "accountBeta": "Acceso previo · Correos solo para miembros de Hesperia Labs.",
+  "accountAuthNotice": "Supabase Auth gestiona tu correo y el acceso. Tus hosts y claves SSH se quedan en este equipo.",
+  "accountLoginHint": "Entra con el correo y la contraseña de tu cuenta de Vaelik.",
+  "accountRegisterHint": "Verifica tu correo en este equipo para crear tu cuenta de Vaelik.",
+  "accountForget": "He olvidado la contraseña",
+  "accountRecover": "Recupera tu cuenta",
+  "accountSendRecovery": "Enviar enlace de recuperación",
+  "accountRecoveryHint": "Cambia la contraseña de tu cuenta por correo. Para recuperar el vault necesitas su kit.",
+  "accountMailTitle": "Revisa tu correo",
+  "accountMailHint": "Si corresponde, recibirás un enlace en {email}. Ábrelo en este equipo antes de 15 minutos y deja Vaelik abierto.",
+  "@accountMailHint": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSentAgain": "Reenviar enlace",
+  "accountResendTime": "Reenviar en {seconds} s",
+  "@accountResendTime": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "accountOtherEmail": "Usar otro correo",
+  "accountAlreadyConfirmed": "Ya he confirmado el correo",
+  "accountChange": "Cambia tu contraseña",
+  "accountSavePassword": "Guardar nueva contraseña",
+  "accountChanged": "Contraseña actualizada",
+  "accountChangedHint": "Inicia sesión con la nueva contraseña de tu cuenta. La del vault sigue igual.",
+  "accountSigned": "Sesión iniciada",
+  "accountSaved": "La sesión se guarda en el llavero del sistema.",
+  "accountTemporary": "La sesión terminará cuando salgas de Vaelik.",
+  "accountForgetLocal": "Olvidar la sesión guardada",
+  "accountRestoring": "Restaurando la sesión…",
+  "accountWorking": "Un momento…",
+  "accountUnavailable": "La cuenta no está disponible ahora. Puedes seguir trabajando en local.",
+  "accountOffline": "No se ha podido contactar con Vaelik. Comprueba la conexión y vuelve a intentarlo.",
+  "accountStorage": "No se ha podido actualizar el llavero del sistema. Comprueba sus permisos. La sesión puede no haberse guardado o eliminado.",
+  "accountLocalSignOut": "Has cerrado la sesión local. No se ha podido confirmar el cierre en el servidor.",
+  "accountBadCredentials": "Comprueba el correo y la contraseña de la cuenta.",
+  "accountUnconfirmed": "Confirma el correo para iniciar sesión.",
+  "accountPasswordError": "Elige una contraseña nueva de al menos 12 caracteres.",
+  "accountMismatch": "Las contraseñas no coinciden.",
+  "accountInvalidEmail": "Escribe una dirección de correo válida.",
+  "accountRequiredPassword": "Escribe la contraseña de tu cuenta.",
+  "accountLimit": "Has alcanzado el límite de intentos. Espera un rato antes de volver a intentarlo.",
+  "accountInvalidLink": "El enlace ha caducado o ya se ha usado. Solicita otro y ábrelo en este equipo.",
+  "accountBrowser": "No se ha podido abrir el canal local de confirmación. Vuelve a intentarlo o continúa en local.",
+  "accountExpired": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
+  "accountNewsTitle": "Una cuenta opcional",
+  "accountNewsBody": "Desde Ajustes puedes iniciar sesión o crear una cuenta de acceso previo. Las claves y los hosts se quedan en tu equipo. El primer inicio te guía para proteger el vault y elegir cómo empezar."
 }

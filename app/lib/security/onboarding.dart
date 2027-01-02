@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../account/account_dialog.dart';
+import '../account/account_flow.dart';
+import '../account/account_provider.dart';
 import '../core/errors.dart';
+import '../core/settings.dart';
 import '../src/rust/api/app.dart' show Vaelik;
 import '../core/platform.dart';
 import '../core/providers.dart';
@@ -22,6 +26,7 @@ import 'settings.dart';
 import 'unlock.dart';
 
 part 'vigia_onboarding.dart';
+part 'desktop_welcome.dart';
 
 class VaultOnboarding extends ConsumerStatefulWidget {
   const VaultOnboarding({super.key});
@@ -81,6 +86,17 @@ class _VaultOnboardingState extends ConsumerState<VaultOnboarding> {
     final linux = app.nativeProtection() == NativeProtection.sessionKeyring;
     final topBar = customTitleBar && !ref.watch(fullScreenProvider);
     if (Vigia.of(context) && view.phase != VaultPhase.legacyPaused) {
+      final entry = ref.watch(
+        settingsProvider.select((s) => (s.welcomed, s.entryChosen)),
+      );
+      if (!entry.$1 && !entry.$2) {
+        return _DesktopWelcome(
+          topBar: topBar,
+          next: () => ref
+              .read(settingsProvider.notifier)
+              .update((s) => s.copyWith(entryChosen: true)),
+        );
+      }
       return _vigia(
         context,
         app,

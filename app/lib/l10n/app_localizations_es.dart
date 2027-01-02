@@ -9636,4 +9636,226 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get vigiaHostChanged =>
       'El host ha cambiado. Vuelve a abrir la ficha para revisar el destino.';
+
+  @override
+  String get entryWelcome => 'Bienvenido a Vaelik';
+
+  @override
+  String get entryPitch =>
+      'Tu terminal, tus servidores y tus archivos en un solo espacio.';
+
+  @override
+  String get entryLocal => 'Continuar en local';
+
+  @override
+  String get entryLocalInfo =>
+      'Todas las herramientas de escritorio están disponibles sin cuenta. Puedes iniciar sesión más adelante en Ajustes.';
+
+  @override
+  String get entryChoice => 'Cuenta opcional';
+
+  @override
+  String get entryWelcomeLabel => '1 de 3 · Bienvenida';
+
+  @override
+  String get entryVaultLabel => '2 de 3 · Protección';
+
+  @override
+  String get entryFinishLabel => '3 de 3 · Primeros pasos';
+
+  @override
+  String get entryVault => 'Protege tu vault';
+
+  @override
+  String get entryStart => '¿Por dónde empezamos?';
+
+  @override
+  String get entryNewHost =>
+      'Guarda los datos de un servidor sin conectarte todavía.';
+
+  @override
+  String get entryLocalShell => 'Abre la shell de este equipo.';
+
+  @override
+  String get entryUseAccount => 'Continuar con mi cuenta';
+
+  @override
+  String get accountTitle => 'Cuenta de Vaelik';
+
+  @override
+  String get accountCreate => 'Crear cuenta';
+
+  @override
+  String get accountLogin => 'Iniciar sesión';
+
+  @override
+  String get accountLogout => 'Cerrar sesión en este equipo';
+
+  @override
+  String get accountEmail => 'Correo electrónico';
+
+  @override
+  String get accountPassword => 'Contraseña de la cuenta';
+
+  @override
+  String get accountNewPassword => 'Nueva contraseña de la cuenta';
+
+  @override
+  String get accountRepeat => 'Repite la contraseña';
+
+  @override
+  String get accountRemember => 'Recordarme en este equipo';
+
+  @override
+  String get accountRememberInfo =>
+      'El llavero del sistema guardará la sesión.';
+
+  @override
+  String get accountMin =>
+      'Usa al menos 12 caracteres y una contraseña distinta de la del vault.';
+
+  @override
+  String get accountPrivate =>
+      'Tu vault sigue en este equipo. La cuenta no desbloquea tus claves ni activa Sync.';
+
+  @override
+  String get accountBeta =>
+      'Acceso previo · Correos solo para miembros de Hesperia Labs.';
+
+  @override
+  String get accountAuthNotice =>
+      'Supabase Auth gestiona tu correo y el acceso. Tus hosts y claves SSH se quedan en este equipo.';
+
+  @override
+  String get accountLoginHint =>
+      'Entra con el correo y la contraseña de tu cuenta de Vaelik.';
+
+  @override
+  String get accountRegisterHint =>
+      'Verifica tu correo en este equipo para crear tu cuenta de Vaelik.';
+
+  @override
+  String get accountForget => 'He olvidado la contraseña';
+
+  @override
+  String get accountRecover => 'Recupera tu cuenta';
+
+  @override
+  String get accountSendRecovery => 'Enviar enlace de recuperación';
+
+  @override
+  String get accountRecoveryHint =>
+      'Cambia la contraseña de tu cuenta por correo. Para recuperar el vault necesitas su kit.';
+
+  @override
+  String get accountMailTitle => 'Revisa tu correo';
+
+  @override
+  String accountMailHint(String email) {
+    return 'Si corresponde, recibirás un enlace en $email. Ábrelo en este equipo antes de 15 minutos y deja Vaelik abierto.';
+  }
+
+  @override
+  String get accountSentAgain => 'Reenviar enlace';
+
+  @override
+  String accountResendTime(String seconds) {
+    return 'Reenviar en $seconds s';
+  }
+
+  @override
+  String get accountOtherEmail => 'Usar otro correo';
+
+  @override
+  String get accountAlreadyConfirmed => 'Ya he confirmado el correo';
+
+  @override
+  String get accountChange => 'Cambia tu contraseña';
+
+  @override
+  String get accountSavePassword => 'Guardar nueva contraseña';
+
+  @override
+  String get accountChanged => 'Contraseña actualizada';
+
+  @override
+  String get accountChangedHint =>
+      'Inicia sesión con la nueva contraseña de tu cuenta. La del vault sigue igual.';
+
+  @override
+  String get accountSigned => 'Sesión iniciada';
+
+  @override
+  String get accountSaved => 'La sesión se guarda en el llavero del sistema.';
+
+  @override
+  String get accountTemporary => 'La sesión terminará cuando salgas de Vaelik.';
+
+  @override
+  String get accountForgetLocal => 'Olvidar la sesión guardada';
+
+  @override
+  String get accountRestoring => 'Restaurando la sesión…';
+
+  @override
+  String get accountWorking => 'Un momento…';
+
+  @override
+  String get accountUnavailable =>
+      'La cuenta no está disponible ahora. Puedes seguir trabajando en local.';
+
+  @override
+  String get accountOffline =>
+      'No se ha podido contactar con Vaelik. Comprueba la conexión y vuelve a intentarlo.';
+
+  @override
+  String get accountStorage =>
+      'No se ha podido actualizar el llavero del sistema. Comprueba sus permisos. La sesión puede no haberse guardado o eliminado.';
+
+  @override
+  String get accountLocalSignOut =>
+      'Has cerrado la sesión local. No se ha podido confirmar el cierre en el servidor.';
+
+  @override
+  String get accountBadCredentials =>
+      'Comprueba el correo y la contraseña de la cuenta.';
+
+  @override
+  String get accountUnconfirmed => 'Confirma el correo para iniciar sesión.';
+
+  @override
+  String get accountPasswordError =>
+      'Elige una contraseña nueva de al menos 12 caracteres.';
+
+  @override
+  String get accountMismatch => 'Las contraseñas no coinciden.';
+
+  @override
+  String get accountInvalidEmail => 'Escribe una dirección de correo válida.';
+
+  @override
+  String get accountRequiredPassword => 'Escribe la contraseña de tu cuenta.';
+
+  @override
+  String get accountLimit =>
+      'Has alcanzado el límite de intentos. Espera un rato antes de volver a intentarlo.';
+
+  @override
+  String get accountInvalidLink =>
+      'El enlace ha caducado o ya se ha usado. Solicita otro y ábrelo en este equipo.';
+
+  @override
+  String get accountBrowser =>
+      'No se ha podido abrir el canal local de confirmación. Vuelve a intentarlo o continúa en local.';
+
+  @override
+  String get accountExpired =>
+      'Tu sesión ha caducado. Vuelve a iniciar sesión.';
+
+  @override
+  String get accountNewsTitle => 'Una cuenta opcional';
+
+  @override
+  String get accountNewsBody =>
+      'Desde Ajustes puedes iniciar sesión o crear una cuenta de acceso previo. Las claves y los hosts se quedan en tu equipo. El primer inicio te guía para proteger el vault y elegir cómo empezar.';
 }

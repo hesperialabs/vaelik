@@ -6,13 +6,13 @@ extension _DesktopGuide on _FirstRunState {
   Widget _guide(BuildContext context, ThemeData theme) {
     final l = context.l10n;
     final c = context.ow.colors;
-    final steps = [l.vigiaGuideStart, l.stepAppearance, l.stepReady];
+    final steps = [l.entryFinishLabel, l.stepAppearance, l.stepReady];
     final scale = MediaQuery.textScalerOf(context);
     final topBar = customTitleBar && !ref.watch(fullScreenProvider);
 
     return Scaffold(
       body: VigiaEntryFrame(
-        width: 595,
+        width: 560,
         child: SafeArea(
           child: Padding(
             padding: EdgeInsets.only(top: topBar ? topBarHeight : 0),
@@ -23,8 +23,8 @@ extension _DesktopGuide on _FirstRunState {
                 final pad = short ? OwSpace.s6 : OwSpace.s12;
                 return Center(
                   child: SizedBox(
-                    width: scale.scale(643).clamp(643, 790),
-                    height: scale.scale(552),
+                    width: scale.scale(608).clamp(608, 790),
+                    height: scale.scale(658),
                     child: Padding(
                       padding: EdgeInsets.all(pad),
                       child: Column(
@@ -37,7 +37,7 @@ extension _DesktopGuide on _FirstRunState {
                                   child: Semantics(
                                     liveRegion: true,
                                     child: Text(
-                                      '${l.jobProgress('${_step + 1}', '${steps.length}')} · ${steps[_step]}',
+                                      steps[_step],
                                       style: TextStyle(
                                         color: c.accentText,
                                         fontSize: OwText.small,
@@ -66,10 +66,20 @@ extension _DesktopGuide on _FirstRunState {
                           ),
                           if (!short && !small) ...[
                             const SizedBox(height: OwSpace.s12),
-                            Semantics(
-                              liveRegion: true,
-                              child: _Stepper(steps: steps, current: _step),
-                            ),
+                            if (_step == 0)
+                              const VigiaEntryProgress(3)
+                            else
+                              Semantics(
+                                liveRegion: true,
+                                child: Text(
+                                  steps[_step],
+                                  style: TextStyle(
+                                    color: c.accentText,
+                                    fontSize: OwText.body,
+                                    fontWeight: OwWeight.medium,
+                                  ),
+                                ),
+                              ),
                           ],
                           Expanded(
                             child: SingleChildScrollView(
@@ -170,6 +180,7 @@ extension _DesktopGuide on _FirstRunState {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
                   title,
@@ -200,41 +211,92 @@ extension _DesktopGuide on _FirstRunState {
       ),
     );
 
+    // Each pair shares its tallest tile, including multiline translations.
+    // On a compact desktop or with larger text the order stays linear.
+    Widget pair(Widget first, Widget second) => LayoutBuilder(
+      builder: (context, box) {
+        if (box.maxWidth < MediaQuery.textScalerOf(context).scale(522)) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: OwSpace.s5,
+            children: [first, second],
+          );
+        }
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: OwSpace.s5,
+            children: [
+              Expanded(child: first),
+              Expanded(child: second),
+            ],
+          ),
+        );
+      },
+    );
+
+    final quick = choice(
+      'vigia.guide.quick',
+      Glyph.squareTerminal,
+      l.vigiaQuickAction,
+      l.vigiaGuideConnect,
+      () {
+        _done();
+        widget.onQuick?.call();
+      },
+    );
     return [
-      VigiaHeading(l.welcomeTitle),
+      VigiaHeading(l.entryStart),
       const SizedBox(height: OwSpace.s10),
       choice(
-        'vigia.guide.quick',
-        Glyph.squareTerminal,
-        l.vigiaQuickAction,
-        l.vigiaGuideConnect,
-        () {
-          _done();
-          widget.onQuick?.call();
+        'vigia.guide.new',
+        Glyph.plus,
+        l.newHost,
+        l.entryNewHost,
+        () async {
+          final saved = await showHostEditor(context, ref);
+          if (context.mounted && saved) _done();
         },
         main: true,
       ),
       const SizedBox(height: OwSpace.s5),
-      choice(
-        'vigia.guide.import',
-        Glyph.fileUp,
-        l.vigiaGuideImport,
-        l.vigiaGuideImportHint,
-        () async {
-          await showImport(context, ref);
-          if (!context.mounted) return;
-          // An empty or cancelled import keeps the way back to the guide.
-          final library = ref.read(libraryProvider);
-          if (library.hosts.isNotEmpty || library.groups.isNotEmpty) _done();
-        },
-      ),
+      if (widget.onLocal case final local?)
+        pair(
+          choice(
+            'vigia.guide.local',
+            Glyph.laptop,
+            l.localTerminal,
+            l.entryLocalShell,
+            () {
+              _done();
+              local();
+            },
+          ),
+          quick,
+        )
+      else
+        quick,
       const SizedBox(height: OwSpace.s5),
-      choice(
-        'firstRun.restore',
-        Glyph.rotateCcw,
-        l.vigiaGuideRestore,
-        l.vigiaGuideRestoreHint,
-        () => restoreCopy(context, ref),
+      pair(
+        choice(
+          'vigia.guide.import',
+          Glyph.fileUp,
+          l.vigiaGuideImport,
+          l.vigiaGuideImportHint,
+          () async {
+            await showImport(context, ref);
+            if (!context.mounted) return;
+            final library = ref.read(libraryProvider);
+            if (library.hosts.isNotEmpty || library.groups.isNotEmpty) _done();
+          },
+        ),
+        choice(
+          'firstRun.restore',
+          Glyph.rotateCcw,
+          l.vigiaGuideRestore,
+          l.vigiaGuideRestoreHint,
+          () => restoreCopy(context, ref),
+        ),
       ),
     ];
   }

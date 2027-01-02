@@ -7,6 +7,7 @@
 //! and type into. No secret is kept: passphrases and passwords live as long
 //! as the attempt that uses them.
 
+pub mod account_store;
 pub mod alive;
 pub mod backups;
 pub mod charset;

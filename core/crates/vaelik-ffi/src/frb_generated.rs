@@ -45,7 +45,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1346774090;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 313765505;
 
 // Section: executor
 
@@ -13023,6 +13023,39 @@ fn wire__crate__api__session__failure_view_default_impl(
         },
     )
 }
+fn wire__crate__api__account__forget_session_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "forget_session",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_slot = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::api::account::forget_session(api_slot))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__vault__group_spec_default_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -13539,6 +13572,74 @@ fn wire__crate__api__session__prompt_view_default_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(crate::api::session::PromptView::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__account__remember_session_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "remember_session",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_slot = <String>::sse_decode(&mut deserializer);
+            let api_token = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::account::remember_session(api_slot, api_token))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__account__remembered_session_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "remembered_session",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_slot = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::account::remembered_session(api_slot)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -18950,22 +19051,27 @@ fn pde_ffi_dispatcher_primary_impl(
         247 => {
             wire__crate__api__session__failure_view_default_impl(port, ptr, rust_vec_len, data_len)
         }
-        248 => wire__crate__api__vault__group_spec_default_impl(port, ptr, rust_vec_len, data_len),
-        249 => wire__crate__api__vault__host_spec_default_impl(port, ptr, rust_vec_len, data_len),
-        250 => wire__crate__api__app__init_app_impl(port, ptr, rust_vec_len, data_len),
-        251 => wire__crate__api__vault__jump_spec_default_impl(port, ptr, rust_vec_len, data_len),
-        252 => wire__crate__api__sftp__local_chmod_impl(port, ptr, rust_vec_len, data_len),
-        254 => wire__crate__api__sftp__local_list_impl(port, ptr, rust_vec_len, data_len),
-        255 => wire__crate__api__sftp__local_mkdir_impl(port, ptr, rust_vec_len, data_len),
-        256 => wire__crate__api__sftp__local_remove_impl(port, ptr, rust_vec_len, data_len),
-        257 => wire__crate__api__sftp__local_rename_impl(port, ptr, rust_vec_len, data_len),
-        258 => wire__crate__api__sftp__local_stat_impl(port, ptr, rust_vec_len, data_len),
-        259 => wire__crate__api__logs__logs_doomed_default_impl(port, ptr, rust_vec_len, data_len),
-        260 => wire__crate__api__logs__logs_usage_default_impl(port, ptr, rust_vec_len, data_len),
-        263 => {
+        248 => wire__crate__api__account__forget_session_impl(port, ptr, rust_vec_len, data_len),
+        249 => wire__crate__api__vault__group_spec_default_impl(port, ptr, rust_vec_len, data_len),
+        250 => wire__crate__api__vault__host_spec_default_impl(port, ptr, rust_vec_len, data_len),
+        251 => wire__crate__api__app__init_app_impl(port, ptr, rust_vec_len, data_len),
+        252 => wire__crate__api__vault__jump_spec_default_impl(port, ptr, rust_vec_len, data_len),
+        253 => wire__crate__api__sftp__local_chmod_impl(port, ptr, rust_vec_len, data_len),
+        255 => wire__crate__api__sftp__local_list_impl(port, ptr, rust_vec_len, data_len),
+        256 => wire__crate__api__sftp__local_mkdir_impl(port, ptr, rust_vec_len, data_len),
+        257 => wire__crate__api__sftp__local_remove_impl(port, ptr, rust_vec_len, data_len),
+        258 => wire__crate__api__sftp__local_rename_impl(port, ptr, rust_vec_len, data_len),
+        259 => wire__crate__api__sftp__local_stat_impl(port, ptr, rust_vec_len, data_len),
+        260 => wire__crate__api__logs__logs_doomed_default_impl(port, ptr, rust_vec_len, data_len),
+        261 => wire__crate__api__logs__logs_usage_default_impl(port, ptr, rust_vec_len, data_len),
+        264 => {
             wire__crate__api__session__prompt_view_default_impl(port, ptr, rust_vec_len, data_len)
         }
+        265 => wire__crate__api__account__remember_session_impl(port, ptr, rust_vec_len, data_len),
         266 => {
+            wire__crate__api__account__remembered_session_impl(port, ptr, rust_vec_len, data_len)
+        }
+        269 => {
             wire__crate__api__vault__settings_spec_default_impl(port, ptr, rust_vec_len, data_len)
         }
         _ => unreachable!(),
@@ -19189,12 +19295,12 @@ fn pde_ffi_dispatcher_sync_impl(
         244 => wire__crate__api__app__Vaelik_workspaces_impl(ptr, rust_vec_len, data_len),
         245 => wire__crate__api__app__Vaelik_write_local_document_impl(ptr, rust_vec_len, data_len),
         246 => wire__crate__api__app__core_version_impl(ptr, rust_vec_len, data_len),
-        253 => wire__crate__api__sftp__local_home_impl(ptr, rust_vec_len, data_len),
-        261 => wire__crate__api__address__parse_stored_target_impl(ptr, rust_vec_len, data_len),
-        262 => wire__crate__api__address__parse_target_impl(ptr, rust_vec_len, data_len),
-        264 => wire__crate__api__snippets__render_snippet_impl(ptr, rust_vec_len, data_len),
-        265 => wire__crate__api__highlight__rule_problem_impl(ptr, rust_vec_len, data_len),
-        267 => wire__crate__api__snippets__snippet_variables_impl(ptr, rust_vec_len, data_len),
+        254 => wire__crate__api__sftp__local_home_impl(ptr, rust_vec_len, data_len),
+        262 => wire__crate__api__address__parse_stored_target_impl(ptr, rust_vec_len, data_len),
+        263 => wire__crate__api__address__parse_target_impl(ptr, rust_vec_len, data_len),
+        267 => wire__crate__api__snippets__render_snippet_impl(ptr, rust_vec_len, data_len),
+        268 => wire__crate__api__highlight__rule_problem_impl(ptr, rust_vec_len, data_len),
+        270 => wire__crate__api__snippets__snippet_variables_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }

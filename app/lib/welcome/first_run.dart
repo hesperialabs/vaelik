@@ -8,6 +8,7 @@ import '../core/library.dart';
 import '../core/platform.dart';
 import '../core/providers.dart';
 import '../core/settings.dart';
+import '../hosts/editors.dart' show showHostEditor;
 import '../hosts/import_ssh_config.dart';
 import '../import/import_dialog.dart';
 import '../import/programs.dart';
@@ -35,7 +36,8 @@ part 'vigia_guide.dart';
 /// `~/.ssh/config`, choose how the app looks, and the shortcuts to start.
 /// Skipping it, or finishing, marks it done for good.
 class FirstRun extends ConsumerStatefulWidget {
-  const FirstRun({super.key, this.onQuick});
+  const FirstRun({super.key, this.onQuick, this.onLocal});
+  final VoidCallback? onLocal;
   final VoidCallback? onQuick;
 
   @override
@@ -80,7 +82,13 @@ class _FirstRunState extends ConsumerState<FirstRun> {
   void _done() {
     ref
         .read(settingsProvider.notifier)
-        .update((s) => s.copyWith(welcomed: true, seenNews: newsVersion));
+        .update(
+          (s) => s.copyWith(
+            welcomed: true,
+            entryChosen: false,
+            seenNews: newsVersion,
+          ),
+        );
   }
 
   Future<void> _import() async {
